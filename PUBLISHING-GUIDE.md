@@ -17,7 +17,8 @@ If you edit files on your computer and want GitHub to have the new version:
 
 1. Open the repository page on GitHub.
 2. Click **Add file → Upload files**.
-3. Drag in the files you changed (keep them in the same folders), then click **Commit changes**.
+3. Open the `app` folder on your computer and drag in only the files you changed from inside it (for example `settings.js` or `index.html`). Don't upload the outer `RPL` folder or the `app` folder itself, or GitHub ends up with a second copy of the site.
+4. Click **Commit changes**.
 
 Tip: in Netlify you can choose **Add new site → Import an existing project → GitHub** and pick `high-demand-rpl`. After that, every change you put on GitHub goes live by itself.
 
