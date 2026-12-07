@@ -5,3 +5,16 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Builder workspace files (not part of the website)
+investigation.cany/
+checks/
+inbox/
+pinned/
+capture/
+attachments/
+craft.json
+feed.json
+usage.json
+build-activity.log
+agent-session.jsonl
