@@ -1031,3 +1031,44 @@ html { scroll-padding-top: calc(var(--header-h) + 70px); }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 @keyframes barFlow { to { background-position: 0 100%; } }
 @keyframes pulseSoft { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,122,0,.45); } 50% { box-shadow: 0 0 0 10px rgba(255,122,0,0); } }
+
+/* =========================================================
+   v5: Safari / iPhone and touch screen polish
+   ========================================================= */
+
+/* Safari needs the prefixed names for these */
+.site-header { -webkit-backdrop-filter: saturate(1.4) blur(8px); }
+select { -webkit-appearance: none; -moz-appearance: none; }
+
+/* iPhones with a notch or home bar: keep content and the call bar clear of them */
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+@media (min-width: 900px) { body { padding-bottom: 0; } }
+.call-bar { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: calc(12px + env(safe-area-inset-right)); }
+.to-top { bottom: calc(92px + env(safe-area-inset-bottom)); right: calc(18px + env(safe-area-inset-right)); }
+@media (min-width: 900px) { .to-top { bottom: calc(24px + env(safe-area-inset-bottom)); } }
+
+/* Soft orange flash when something is tapped */
+a, button, summary, label { -webkit-tap-highlight-color: rgba(255,122,0,.18); }
+
+/* Small labels a little bigger so they stay readable on phones */
+.myth-tag { font-size: .8rem; }
+
+/* Finger-friendly tap areas (at least 44 x 44 px) on phones and tablets */
+@media (pointer: coarse) {
+  .footer-links { gap: 0; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-contact a, .contact-list a, .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+  .link-arrow { min-height: 44px; }
+  .main-nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  .brand { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* Phones held sideways: slimmer header and call bar so more of the page shows */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --header-h: 60px; }
+  .site-header .brand-logo { height: 36px; }
+  .call-bar { padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .call-bar .btn { min-height: 44px; padding: 6px 12px; }
+  body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  .to-top { bottom: calc(70px + env(safe-area-inset-bottom)); }
+}

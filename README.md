@@ -14,6 +14,10 @@ A complete, mobile-first website for High Demand RPL. It is plain HTML, CSS and 
 | Add my privacy policy, terms or refund policy | Open the matching page (see list below) and replace the orange "[to be supplied]" box text |
 | Add team or founder photos | Open **about.html** and replace the grey photo boxes (see "Adding photos" below) |
 
+## Phones, tablets and browsers
+
+The site is built mobile-first and was tested in the engines behind Safari (iPhone SE, iPhone 14, iPhone 14 Pro Max, iPhone turned sideways, iPad Mini, iPad Pro), Chrome (Android phones, including small 320 px screens) and Microsoft Edge (phone and desktop). On every page: no sideways scrolling, the menu, search, FAQ and Skills Check form all work, buttons and links are finger-sized (at least 44 px) on touch screens, form boxes don't make iPhones zoom in, and the Call Now bar stays clear of the iPhone home bar. Firefox and Samsung Internet use the same web standards and work too.
+
 ## The pages
 
 | Page | File |
