@@ -29,7 +29,7 @@ Tip: in Netlify you can choose **Add new site → Import an existing project →
 4. Once you know your domain, set `websiteUrl` (for example `"https://www.highdemandrpl.com.au"`).
 5. Save the file.
 
-## Option A – Netlify (recommended, free plan available)
+## Option A: Netlify (recommended, free plan available)
 
 1. Go to netlify.com and create a free account.
 2. Click **Add new site → Deploy manually**.
@@ -39,7 +39,7 @@ Tip: in Netlify you can choose **Add new site → Import an existing project →
 
 To update the site later: open your site in Netlify → **Deploys** → drag the folder onto the page again.
 
-## Option B – Your existing web host (cPanel, VentraIP, Crazy Domains, GoDaddy etc.)
+## Option B: Your existing web host (cPanel, VentraIP, Crazy Domains, GoDaddy etc.)
 
 1. Log in to your hosting control panel and open **File Manager**.
 2. Open the **public_html** folder.
@@ -68,7 +68,7 @@ To update the site later: open your site in Netlify → **Deploys** → drag the
 
 1. Replace `https://www.example.com.au` with your real domain in **robots.txt** and **sitemap.xml**.
 2. Add your site to **Google Search Console** (search.google.com/search-console) and submit `sitemap.xml`.
-3. Create or update your free **Google Business Profile** with the same address, phone and website. Keep the details exactly the same as on your website – this helps you show up in local Campbelltown searches.
+3. Create or update your free **Google Business Profile** with the same address, phone and website. Keep the details exactly the same as on your website, this helps you show up in local Campbelltown searches.
 4. Test the Skills Check form yourself and make sure the email arrives.
 
 ## Australian .com.au domains

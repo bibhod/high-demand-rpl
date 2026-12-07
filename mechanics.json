@@ -109,7 +109,7 @@
     {
       "name": "experience options",
       "group": "form",
-      "value": "Under 2 years | 3–4 years | 5–9 years | 10+ years",
+      "value": "Under 2 years | 3 to 4 years | 5 to 9 years | 10+ years",
       "source": "person's request"
     },
     {
@@ -174,7 +174,7 @@
     {
       "name": "hero headline",
       "group": "content",
-      "value": "High Demand RPL – Your Skills Recognised",
+      "value": "High Demand RPL: Your Skills Recognised",
       "source": "person's poster"
     }
   ]

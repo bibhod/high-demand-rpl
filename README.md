@@ -1,4 +1,4 @@
-# High Demand RPL – website
+# High Demand RPL website
 
 A complete, mobile-first website for High Demand RPL. It is plain HTML, CSS and JavaScript, so you can upload it to almost any web host. No database or special server is needed.
 
@@ -6,7 +6,7 @@ A complete, mobile-first website for High Demand RPL. It is plain HTML, CSS and 
 
 | I want to… | Do this |
 |---|---|
-| Change phone, email, ABN, opening hours, postcode or payment plan text | Open **settings.js** in Notepad, change the text in quotes, save. That's it – every page updates. |
+| Change phone, email, ABN, opening hours, postcode or payment plan text | Open **settings.js** in Notepad, change the text in quotes, save. That's it: every page updates. |
 | Show the postcode 2560 | In **settings.js** change `showPostcode: false` to `showPostcode: true` |
 | Download all the files | See "Download all the files" in **PUBLISHING-GUIDE.md** |
 | Put the website online and connect my domain | Read **PUBLISHING-GUIDE.md** |
@@ -39,9 +39,9 @@ These come from your own logo, cleaned up: the white background is removed and t
 | logo-full.png | Main logo on white or light backgrounds (large, 1600 px wide) |
 | logo-white.png | Dark backgrounds (navy, photos) |
 | logo-web.png / logo-web-white.png | Smaller copies used in the website header and footer |
-| logo-icon.png | Icon only – social media profile pictures |
+| logo-icon.png | Icon only: social media profile pictures |
 | logo-icon-mono.png | Icon in one colour (navy) |
-| logo-one-colour-navy.png / logo-one-colour-white.png | One-colour full logo – stamps, embroidery, printing in one ink |
+| logo-one-colour-navy.png / logo-one-colour-white.png | One-colour full logo: stamps, embroidery, printing in one ink |
 | icon-192.png, icon-512.png, apple-touch-icon.png | Phone home-screen icons |
 | favicon-32.png, ../../favicon.ico | Browser tab icon |
 | og-image.png | The picture shown when someone shares your website link |
@@ -53,13 +53,13 @@ The home page photo (assets/img/hero-person) is cut from your poster and colour-
 1. Put your photo in the folder **assets/images** (create it if needed). Use a JPG under about 300 KB.
 2. In **about.html**, find a block that starts with `<div class="photo-placeholder"` and replace the whole block with:
    `<img src="assets/images/your-photo.jpg" alt="Jane Smith, RPL Guide" width="400" height="500" style="border-radius:18px">`
-3. Always write a short description in `alt="…"` – it helps people using screen readers and helps Google.
+3. Always write a short description in `alt="…"`, it helps people using screen readers and helps Google.
 
 ## Things still to supply
 
 - Phone, email, ABN and opening hours (in settings.js)
 - Confirm postcode 2560 (in settings.js)
-- Payment plan options (in settings.js – `paymentPlans`)
+- Payment plan options (in settings.js, `paymentPlans`)
 - Privacy Policy, Terms and Refund Policy wording
 - Founder message, founder photo and team photos (about.html)
 - Your domain name (settings.js `websiteUrl`, plus robots.txt and sitemap.xml)

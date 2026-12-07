@@ -1,4 +1,4 @@
-/* High Demand RPL – site behaviour.
+/* High Demand RPL: site behaviour.
    Contact details come from settings.js (edit that file, not this one). */
 (function () {
   "use strict";

@@ -1,4 +1,4 @@
-# MECHANICS – the numbers and rules that shape the High Demand RPL website
+# MECHANICS: the numbers and rules that shape the High Demand RPL website
 
 This is a website, not a game, so this sheet lists the design and behaviour settings instead of movement or weapons. Values marked *estimated* are design choices made by the builder (not given in the request).
 
@@ -20,7 +20,7 @@ This is a website, not a game, so this sheet lists the design and behaviour sett
 | layout | button minimum height | 56 px | person's request (large buttons) |
 | layout | card corner radius | 18 px | person's request (rounded cards) |
 | form | skills check steps | 4 steps | person's request |
-| form | experience options | Under 2 years | 3–4 years | 5–9 years | 10+ years | person's request |
+| form | experience options | Under 2 years | 3 to 4 years | 5 to 9 years | 10+ years | person's request |
 | form | start options | As soon as possible | Within 1 month | Within 3 months | Just exploring | person's request |
 | form | consent checkbox required | True | person's request |
 | form | minimum phone digits | 8 digits | estimated |
@@ -30,7 +30,7 @@ This is a website, not a game, so this sheet lists the design and behaviour sett
 | faq | FAQ questions | 23 questions | person's request |
 | faq | home FAQ preview questions | 4 questions | estimated |
 | contact | postcode shown | False | person's request (only add 2560 if confirmed) |
-| content | hero headline | High Demand RPL – Your Skills Recognised | person's poster |
+| content | hero headline | High Demand RPL: Your Skills Recognised | person's poster |
 
 ## Behaviour
 - Contact details (phone, email, ABN, hours, postcode switch, payment plan text) come from settings.js and fill the header, footer, contact page, Call Now buttons and the Google business schema.

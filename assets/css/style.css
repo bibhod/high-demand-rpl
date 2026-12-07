@@ -1,5 +1,5 @@
 /* =========================================================
-   High Demand RPL – main stylesheet (mobile first)
+   High Demand RPL, main stylesheet (mobile first)
    Brand: navy #0B2545, orange #FF7A00, white, light grey #F4F6F8
    ========================================================= */
 
@@ -582,7 +582,7 @@ legend { font: 700 1.05rem var(--font-head); color: var(--navy); margin-bottom: 
 @media (max-width: 959px) { .cta-banner .btn-row .btn { flex: 1 1 100%; } }
 
 /* =========================================================
-   v2 – refreshed look, qualifications, navigation
+   v2, refreshed look, qualifications, navigation
    ========================================================= */
 .h3-size { font-size: 1.45rem; }
 .center-row { justify-content: center; }
@@ -877,7 +877,7 @@ html { scroll-padding-top: calc(var(--header-h) + 70px); }
 }
 
 /* =========================================================
-   v4 – image logo, poster-style hero and animations
+   v4, image logo, poster-style hero and animations
    (all motion switches off for people who ask for reduced motion)
    ========================================================= */
 
