@@ -1,0 +1,76 @@
+# How to publish your website and connect your domain
+
+This website is a set of ordinary files. You can put it online for free in about 10 minutes. We recommend **Netlify**, because the Skills Check form works there with no extra setup.
+
+## Download all the files
+
+Your website is kept in two places:
+
+- **On this computer:** the folder `Downloads\RPL\app`. Copy that whole folder to a USB stick, Google Drive, OneDrive or Dropbox to keep a backup.
+- **On GitHub:** https://github.com/bibhod/high-demand-rpl. To download everything as one file, open that page, click the green **Code** button, then **Download ZIP**. Right-click the ZIP and choose **Extract All**. You will get the full website folder with index.html inside.
+
+Note: this GitHub repository is **public**, so anyone with the link can see the files. To make it private, open the repository on GitHub → **Settings** → scroll to **Danger Zone** → **Change visibility** → **Private**.
+
+## Putting changes on GitHub later
+
+If you edit files on your computer and want GitHub to have the new version:
+
+1. Open the repository page on GitHub.
+2. Click **Add file → Upload files**.
+3. Drag in the files you changed (keep them in the same folders), then click **Commit changes**.
+
+Tip: in Netlify you can choose **Add new site → Import an existing project → GitHub** and pick `high-demand-rpl`. After that, every change you put on GitHub goes live by itself.
+
+## Before you publish (5 minutes)
+
+1. Open **settings.js** in Notepad.
+2. Type in your real phone, email, ABN and opening hours.
+3. If 2560 is your postcode, change `showPostcode: false` to `showPostcode: true`.
+4. Once you know your domain, set `websiteUrl` (for example `"https://www.highdemandrpl.com.au"`).
+5. Save the file.
+
+## Option A: Netlify (recommended, free plan available)
+
+1. Go to netlify.com and create a free account.
+2. Click **Add new site → Deploy manually**.
+3. Drag the whole website folder (the one with index.html in it) onto the page.
+4. Wait a few seconds. Netlify gives you a free web address like `something.netlify.app`. Open it and check your site.
+5. **Forms:** In Netlify, open your site → **Forms** → turn on form detection if asked, then upload the folder again. Skills Check answers will appear under **Forms**. Go to **Forms → Form notifications** and add your email address, so each new enquiry is emailed to you.
+
+To update the site later: open your site in Netlify → **Deploys** → drag the folder onto the page again.
+
+## Option B: Your existing web host (cPanel, VentraIP, Crazy Domains, GoDaddy etc.)
+
+1. Log in to your hosting control panel and open **File Manager**.
+2. Open the **public_html** folder.
+3. Upload every file and folder from the website folder (keep the same folder structure).
+4. Visit your domain to check.
+5. **Forms:** Netlify Forms only work on Netlify. On other hosts, use Formspree:
+   - Create a free account at formspree.io and make a new form. Copy its link (it looks like `https://formspree.io/f/abcdwxyz`).
+   - In **settings.js**, set `formService: "formspree"` and paste the link into `formspreeLink`.
+   - Upload settings.js again.
+   - (Simplest fallback: set `formService: "email"`. The visitor's own email app opens with their answers filled in.)
+
+## Connecting your domain name
+
+**If you use Netlify:**
+1. In Netlify, open your site → **Domain management → Add a domain**.
+2. Type your domain (for example `highdemandrpl.com.au`) and follow the steps.
+3. Netlify shows you DNS records to add. Log in where you bought your domain (for example VentraIP, Crazy Domains, GoDaddy) and open **DNS settings**:
+   - Add an **A record** for `@` pointing to the address Netlify gives you.
+   - Add a **CNAME record** for `www` pointing to your `something.netlify.app` address.
+4. Wait. It can take from a few minutes up to 48 hours.
+5. Back in Netlify, turn on **HTTPS** (free security certificate). It's usually automatic.
+
+**If you use your own web host:** the domain usually connects automatically when you bought both from the same company. If not, point your domain's nameservers to your host (your host's help pages list them).
+
+## After you go live
+
+1. Replace `https://www.example.com.au` with your real domain in **robots.txt** and **sitemap.xml**.
+2. Add your site to **Google Search Console** (search.google.com/search-console) and submit `sitemap.xml`.
+3. Create or update your free **Google Business Profile** with the same address, phone and website. Keep the details exactly the same as on your website, this helps you show up in local Campbelltown searches.
+4. Test the Skills Check form yourself and make sure the email arrives.
+
+## Australian .com.au domains
+
+To register a `.com.au` domain you need an ABN. Any accredited Australian registrar can do this for you.

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Change example.com.au to your real domain once it is connected:
+Sitemap: https://www.example.com.au/sitemap.xml

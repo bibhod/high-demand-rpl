@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Change https://www.example.com.au to your real domain once it is connected. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.example.com.au/</loc></url>
+  <url><loc>https://www.example.com.au/how-rpl-works.html</loc></url>
+  <url><loc>https://www.example.com.au/industries.html</loc></url>
+  <url><loc>https://www.example.com.au/pricing.html</loc></url>
+  <url><loc>https://www.example.com.au/faq.html</loc></url>
+  <url><loc>https://www.example.com.au/about.html</loc></url>
+  <url><loc>https://www.example.com.au/contact.html</loc></url>
+</urlset>
