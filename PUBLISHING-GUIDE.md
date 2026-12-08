@@ -26,7 +26,7 @@ Tip: in Netlify you can choose **Add new site → Import an existing project →
 
 1. Open **settings.js** in Notepad.
 2. Type in your real phone, email, ABN and opening hours.
-3. If 2560 is your postcode, change `showPostcode: false` to `showPostcode: true`.
+3. The postcode 2560 is shown. To hide it, change `showPostcode: true` to `showPostcode: false`.
 4. Once you know your domain, set `websiteUrl` (for example `"https://www.highdemandrpl.com.au"`).
 5. Save the file.
 

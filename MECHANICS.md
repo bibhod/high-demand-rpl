@@ -29,7 +29,7 @@ This is a website, not a game, so this sheet lists the design and behaviour sett
 | industries | qualifications listed | 82 qualifications | person's request |
 | faq | FAQ questions | 23 questions | person's request |
 | faq | home FAQ preview questions | 4 questions | estimated |
-| contact | postcode shown | False | person's request (only add 2560 if confirmed) |
+| contact | postcode shown | true | person's request (confirmed 2560) |
 | content | hero headline | High Demand RPL: Your Skills Recognised | person's poster |
 
 ## Behaviour

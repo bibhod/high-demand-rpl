@@ -37,8 +37,8 @@ window.SITE_SETTINGS = {
   suburb: "Campbelltown",
   state: "NSW",
   postcode: "2560",
-  // Postcode is hidden until you confirm it. Change false to true to show it.
-  showPostcode: false,
+  // Show the postcode after the suburb (true = show, false = hide)
+  showPostcode: true,
 
   // PAYMENT PLANS: shown on the Pricing page
   paymentPlans: "[CONFIRM payment plan options]",

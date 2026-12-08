@@ -168,8 +168,8 @@
     {
       "name": "postcode shown",
       "group": "contact",
-      "value": false,
-      "source": "person's request (only add 2560 if confirmed)"
+      "value": true,
+      "source": "person's request (confirmed 2560)"
     },
     {
       "name": "hero headline",

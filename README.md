@@ -7,7 +7,7 @@ A complete, mobile-first website for High Demand RPL. It is plain HTML, CSS and 
 | I want to… | Do this |
 |---|---|
 | Change phone, email, ABN, opening hours, postcode or payment plan text | Open **settings.js** in Notepad, change the text in quotes, save. That's it: every page updates. |
-| Show the postcode 2560 | In **settings.js** change `showPostcode: false` to `showPostcode: true` |
+| Hide or show the postcode 2560 | In **settings.js** set `showPostcode` to `false` (hide) or `true` (show, the current setting) |
 | Download all the files | See "Download all the files" in **PUBLISHING-GUIDE.md** |
 | Put the website online and connect my domain | Read **PUBLISHING-GUIDE.md** |
 | Choose where Skills Check form answers go | See "The Skills Check form" in **PUBLISHING-GUIDE.md** |
@@ -62,7 +62,6 @@ The home page photo (assets/img/hero-person) is cut from your poster and colour-
 ## Things still to supply
 
 - Phone, email, ABN and opening hours (in settings.js)
-- Confirm postcode 2560 (in settings.js)
 - Payment plan options (in settings.js, `paymentPlans`)
 - Privacy Policy, Terms and Refund Policy wording
 - Founder message, founder photo and team photos (about.html)
