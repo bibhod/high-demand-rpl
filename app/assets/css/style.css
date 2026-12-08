@@ -1137,12 +1137,14 @@ a, button, summary, label { -webkit-tap-highlight-color: rgba(255,122,0,.18); }
 .file-bar span { display: block; height: 100%; width: 0; background: var(--orange); transition: width .2s; }
 .file-remove { flex: none; border: 0; background: transparent; color: var(--navy); font: 600 .9rem var(--font-body); padding: 8px; border-radius: 8px; cursor: pointer; }
 .file-remove:hover { background: var(--grey); }
+.upload-field > label { color: var(--orange-text); }
+.upload-field > label .hint, .booking legend .hint { color: var(--muted); }
 .upload-field .field-error { display: none; }
 .upload-field .field-error.show { display: block; }
 
 /* ---------- Skills Check: appointment booking ---------- */
 .form-card { min-width: 0; }  /* grid item: let the scrolling day strip scroll instead of widening the page */
-.booking legend { font-weight: 700; color: var(--navy); margin-bottom: 10px; padding: 0; }
+.booking legend { font-weight: 700; color: var(--orange-text); margin-bottom: 10px; padding: 0; }
 .booking legend .hint { font-family: var(--font-body); }
 .booking-picker { margin-top: 16px; }
 .booking-sub { font-weight: 700; color: var(--navy); margin: 16px 0 8px; font-size: .97rem; }
