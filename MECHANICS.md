@@ -24,7 +24,7 @@ This is a website, not a game, so this sheet lists the design and behaviour sett
 | form | start options | As soon as possible | Within 1 month | Within 3 months | Just exploring | person's request |
 | form | consent checkbox required | True | person's request |
 | form | minimum phone digits | 8 digits | estimated |
-| form | default form service | netlify | estimated |
+| form | default form service | auto | person's request (button must work) |
 | industries | industries listed | 9 industries | person's request |
 | industries | qualifications listed | 82 qualifications | person's request |
 | faq | FAQ questions | 23 questions | person's request |
@@ -37,4 +37,4 @@ This is a website, not a game, so this sheet lists the design and behaviour sett
 - Call buttons link to the contact page until a real phone number (8+ digits) is set; then they become tap-to-call links.
 - Qualifications page: industry filter buttons, a level filter and a search box; a link like industries.html#automotive opens with that filter on.
 - Skills Check: 4 steps with a progress bar; each step is checked before moving on; Check Eligibility buttons pre-select the industry.
-- Form sending: Netlify Forms by default; Formspree or the visitor's email app can be chosen in settings.js.
+- Form sending: answers emailed to the settings.js address through FormSubmit by default (Netlify Forms on netlify.app); if that fails, the visitor's email app opens with the answers. Netlify, Formspree or email-app-only can be chosen in settings.js.

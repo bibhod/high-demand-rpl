@@ -134,8 +134,8 @@
     {
       "name": "default form service",
       "group": "form",
-      "value": "netlify",
-      "estimated": true
+      "value": "auto",
+      "source": "person's request (button must work)"
     },
     {
       "name": "industries listed",

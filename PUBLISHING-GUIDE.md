@@ -1,6 +1,6 @@
 # How to publish your website and connect your domain
 
-This website is a set of ordinary files. You can put it online for free in about 10 minutes. We recommend **Netlify**, because the Skills Check form works there with no extra setup.
+This website is a set of ordinary files. You can put it online for free in about 10 minutes. We recommend **Netlify**, but any web host works. The Skills Check form sends answers to your email on any host.
 
 ## Download all the files
 
@@ -36,7 +36,7 @@ Tip: in Netlify you can choose **Add new site → Import an existing project →
 2. Click **Add new site → Deploy manually**.
 3. Drag the whole website folder (the one with index.html in it) onto the page.
 4. Wait a few seconds. Netlify gives you a free web address like `something.netlify.app`. Open it and check your site.
-5. **Forms:** In Netlify, open your site → **Forms** → turn on form detection if asked, then upload the folder again. Skills Check answers will appear under **Forms**. Go to **Forms → Form notifications** and add your email address, so each new enquiry is emailed to you.
+5. **Forms:** nothing to set up. See "The Skills Check form" below. (Optional: if you'd rather see answers inside Netlify, open your site → **Forms** → turn on form detection, set `formService: "netlify"` in settings.js and upload again.)
 
 To update the site later: open your site in Netlify → **Deploys** → drag the folder onto the page again.
 
@@ -46,11 +46,15 @@ To update the site later: open your site in Netlify → **Deploys** → drag the
 2. Open the **public_html** folder.
 3. Upload every file and folder from the website folder (keep the same folder structure).
 4. Visit your domain to check.
-5. **Forms:** Netlify Forms only work on Netlify. On other hosts, use Formspree:
-   - Create a free account at formspree.io and make a new form. Copy its link (it looks like `https://formspree.io/f/abcdwxyz`).
-   - In **settings.js**, set `formService: "formspree"` and paste the link into `formspreeLink`.
-   - Upload settings.js again.
-   - (Simplest fallback: set `formService: "email"`. The visitor's own email app opens with their answers filled in.)
+5. **Forms:** nothing to set up. See "The Skills Check form" below.
+
+## The Skills Check form
+
+When a visitor presses **Send My Skills Check**, their answers are emailed to the address in **settings.js** (now info@highdemandrpl.com.au). This uses the free FormSubmit service and works on any web host.
+
+1. **One-time step:** after the site is live, fill in the Skills Check yourself and press Send. FormSubmit will email info@highdemandrpl.com.au a message with an **Activate Form** button. Click it. From then on, every Skills Check arrives in your inbox as a neat table.
+2. Until you activate it (or if the service is ever down), nothing is lost: the visitor's own email app opens with their answers filled in, ready to send to you.
+3. Other options, if you ever want them (change `formService` in settings.js): `"netlify"` to keep answers in Netlify Forms, `"formspree"` to use a Formspree account, or `"email"` to always open the visitor's email app.
 
 ## Connecting your domain name
 
@@ -70,7 +74,7 @@ To update the site later: open your site in Netlify → **Deploys** → drag the
 1. Replace `https://www.example.com.au` with your real domain in **robots.txt** and **sitemap.xml**.
 2. Add your site to **Google Search Console** (search.google.com/search-console) and submit `sitemap.xml`.
 3. Create or update your free **Google Business Profile** with the same address, phone and website. Keep the details exactly the same as on your website, this helps you show up in local Campbelltown searches.
-4. Test the Skills Check form yourself and make sure the email arrives.
+4. Test the Skills Check form yourself, click **Activate Form** in the email from FormSubmit, then send one more test and make sure it arrives.
 
 ## Australian .com.au domains
 

@@ -1072,3 +1072,47 @@ a, button, summary, label { -webkit-tap-highlight-color: rgba(255,122,0,.18); }
   body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
   .to-top { bottom: calc(70px + env(safe-area-inset-bottom)); }
 }
+
+/* =========================================================
+   v6: policy pages and founder message
+   ========================================================= */
+.legal-meta { display: inline-block; margin: 0 0 22px; padding: 10px 16px; border-radius: 12px; background: var(--grey, #F4F6F8); color: var(--muted); font-size: .95rem; }
+.legal-meta strong { color: var(--navy); }
+.legal-summary { position: relative; margin: 0 0 12px; padding: 24px 26px 18px 30px; border-radius: 18px; background: linear-gradient(135deg, #FFF6EC, #FFFFFF); border: 1px solid #FFE0C2; }
+.legal-summary::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 5px; border-radius: 0 4px 4px 0; background: var(--orange); }
+.legal-summary h2 { margin: 0 0 10px; }
+.legal-summary ul { margin: 0; padding-left: 1.2em; }
+.legal-summary li { margin-bottom: 8px; }
+.legal h2 { scroll-margin-top: calc(var(--header-h) + 20px); }
+.legal p, .legal li { line-height: 1.7; }
+.legal ul { padding-left: 1.3em; }
+.table-wrap { overflow-x: auto; margin: 16px 0 20px; border: 1px solid var(--line); border-radius: 14px; }
+.legal-table { width: 100%; border-collapse: collapse; font-size: .96rem; }
+.legal-table th { text-align: left; background: var(--navy); color: #fff; font: 700 .9rem var(--font-head); padding: 12px 14px; }
+.legal-table td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+.legal-table tbody tr:nth-child(even) td { background: #F8FAFC; }
+.legal-table td:first-child { font-weight: 600; color: var(--navy); }
+.legal-contact { margin: 14px 0 18px; padding: 18px 20px; border-radius: 14px; background: #F4F6F8; border-left: 5px solid var(--navy); }
+.legal a { color: var(--navy); text-decoration-color: var(--orange); text-underline-offset: 3px; }
+
+.founder-note { position: relative; display: block; overflow: hidden; padding: 34px 32px 28px; border-radius: 24px; background: linear-gradient(150deg, var(--navy) 0%, #13396B 100%); color: #E4EAF2; box-shadow: var(--shadow-lg); }
+.founder-note::after { content: ""; position: absolute; right: -80px; bottom: -80px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255,122,0,.35), transparent 70%); pointer-events: none; }
+.founder-note .eyebrow { color: #FFA24A; }
+.founder-quote { position: absolute; top: 14px; right: 24px; font: 800 7rem/.8 Georgia, 'Times New Roman', serif; color: rgba(255,122,0,.3); pointer-events: none; }
+.founder-note blockquote { margin: 12px 0 18px; padding: 0; border: 0; }
+.founder-note blockquote p { color: #E4EAF2; font-size: 1.05rem; line-height: 1.75; }
+.founder-note .founder-sign { color: #fff; font: 700 1.15rem var(--font-head); margin-bottom: 0; }
+.founder-note .founder-by strong { color: #fff; }
+.founder-note .founder-by .note { color: #C9D4E3; }
+
+/* Policy tables become stacked cards on phones */
+@media (max-width: 640px) {
+  .table-wrap { overflow: visible; border: 0; border-radius: 0; }
+  .legal-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .legal-table, .legal-table tbody, .legal-table tr, .legal-table td { display: block; width: 100%; }
+  .legal-table tr { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+  .legal-table td { border-top: 1px solid var(--line); padding: 10px 14px; }
+  .legal-table td:first-child { border-top: 0; background: #F4F6F8 !important; }
+  .legal-table tbody tr:nth-child(even) td { background: #fff; }
+  .legal-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font: 700 .72rem var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--orange-text); }
+}

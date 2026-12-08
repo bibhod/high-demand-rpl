@@ -312,7 +312,8 @@
         "Consent: yes"
       ].join("\n");
     }
-    function done(extra) {
+    function done(extra, heading) {
+      if (heading) { var h2 = success.querySelector("h2"); if (h2) h2.textContent = heading; }
       form.hidden = true;
       success.hidden = false;
       $("#success-extra").textContent = extra || "";
@@ -333,26 +334,52 @@
       if (!validate(4)) return;
       if (form.querySelector('[name="bot-field"]').value) return; // spam bot
       submit.disabled = true;
-      var service = (S.formService || "netlify").toLowerCase();
+      var service = (S.formService || "auto").toLowerCase();
       var fd = new FormData(form);
       fd.set("industry", sel.options[sel.selectedIndex].text);
       fd.set("documents", fd.getAll("documents").join(", "));
 
-      if (service === "email") {
-        if (emailIsReal()) {
-          location.href = "mailto:" + S.email.trim() + "?subject=" + encodeURIComponent("Free Skills Check") + "&body=" + encodeURIComponent(summary());
-          done("Your email app should open with your answers. Please press Send.");
-        } else { fail(); }
-        return;
+      // Last resort, so no enquiry is lost: open the visitor's email app with the answers filled in
+      function viaEmailApp() {
+        if (!emailIsReal()) { fail(); return; }
+        var a = document.createElement("a");
+        a.href = "mailto:" + S.email.trim() + "?subject=" + encodeURIComponent("Free Skills Check: " + (fd.get("name") || "")) + "&body=" + encodeURIComponent(summary());
+        a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove();
+        done("Your email app should open with your answers ready. Please press Send so they reach us. If it doesn't open, call us on " + (phoneIsReal() ? S.phone : "the number below") + ".", "Almost there! Please press Send in your email app.");
       }
-      var url = "/", opts;
-      if (service === "formspree" && S.formspreeLink) {
-        url = S.formspreeLink;
-        opts = { method: "POST", body: fd, headers: { "Accept": "application/json" } };
-      } else {
-        opts = { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() };
+      // FormSubmit: emails the answers to the address in settings.js, works on any host
+      function viaFormSubmit() {
+        if (!emailIsReal() || !window.fetch) { viaEmailApp(); return; }
+        var data = {
+          _subject: "New Free Skills Check: " + (fd.get("name") || "") + " (" + fd.get("industry") + ")",
+          _template: "table", _captcha: "false",
+          Name: fd.get("name") || "", Phone: fd.get("phone") || "", email: fd.get("email") || "",
+          Industry: fd.get("industry") || "", Qualification: fd.get("qualification") || "Not sure",
+          Experience: fd.get("experience") || "", Documents: fd.get("documents") || "None ticked",
+          "Wants to start": fd.get("start") || "", Consent: "Yes", Page: location.href
+        };
+        fetch("https://formsubmit.co/ajax/" + encodeURIComponent(S.email.trim()), {
+          method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data)
+        }).then(function (r) { return r.json().catch(function () { return {}; }); })
+          .then(function (j) { if (j && (j.success === true || j.success === "true")) done(); else viaEmailApp(); })
+          .catch(viaEmailApp);
       }
-      fetch(url, opts).then(function (r) { if (r.ok) done(); else fail(); }).catch(fail);
+      function viaNetlify(next) {
+        if (!/^https?:$/.test(location.protocol)) { next(); return; }
+        fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() })
+          .then(function (r) { if (r.ok) done(); else next(); }).catch(next);
+      }
+      function viaFormspree() {
+        if (!S.formspreeLink) { viaFormSubmit(); return; }
+        fetch(S.formspreeLink, { method: "POST", body: fd, headers: { "Accept": "application/json" } })
+          .then(function (r) { if (r.ok) done(); else viaFormSubmit(); }).catch(viaFormSubmit);
+      }
+
+      if (service === "email") viaEmailApp();
+      else if (service === "formspree") viaFormspree();
+      else if (service === "netlify") viaNetlify(viaFormSubmit);
+      else if (/\.netlify\.app$/i.test(location.hostname)) viaNetlify(viaFormSubmit);
+      else viaFormSubmit();
     });
 
     show(1, false);

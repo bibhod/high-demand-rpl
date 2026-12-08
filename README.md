@@ -11,7 +11,7 @@ A complete, mobile-first website for High Demand RPL. It is plain HTML, CSS and 
 | Download all the files | See "Download all the files" in **PUBLISHING-GUIDE.md** |
 | Put the website online and connect my domain | Read **PUBLISHING-GUIDE.md** |
 | Choose where Skills Check form answers go | See "The Skills Check form" in **PUBLISHING-GUIDE.md** |
-| Add my privacy policy, terms or refund policy | Open the matching page (see list below) and replace the orange "[to be supplied]" box text |
+| Change the privacy policy, terms or refund policy | Edit privacy-policy.html, terms.html or refund-policy.html. They were written for an RPL support service; we suggest having a lawyer look over them. |
 | Add team or founder photos | Open **about.html** and replace the grey photo boxes (see "Adding photos" below) |
 
 ## Phones, tablets and browsers
@@ -29,9 +29,9 @@ The site is built mobile-first and was tested in the engines behind Safari (iPho
 | FAQ | faq.html |
 | About Us | about.html |
 | Contact / Free Skills Check (4-step form and map) | contact.html |
-| Privacy Policy (placeholder) | privacy-policy.html |
-| Terms (placeholder) | terms.html |
-| Refund Policy (placeholder) | refund-policy.html |
+| Privacy Policy | privacy-policy.html |
+| Terms of Service | terms.html |
+| Refund Policy | refund-policy.html |
 | Page not found | 404.html |
 
 ## Logo files (folder: assets/logo)

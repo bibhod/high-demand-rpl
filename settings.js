@@ -17,19 +17,19 @@ window.SITE_SETTINGS = {
   businessName: "High Demand RPL",
 
   // PHONE: how it should look on the page, e.g. "0400 123 456" or "(02) 4600 0000"
-  phone: "[Phone: to be supplied]",
+  phone: "0431 577 425",
 
   // EMAIL: e.g. "hello@highdemandrpl.com.au"
-  email: "[Email: to be supplied]",
+  email: "info@highdemandrpl.com.au",
 
   // ABN: e.g. "12 345 678 901"
-  abn: "[ABN: to be supplied]",
+  abn: "65 647 919 533",
 
   // OPENING HOURS: one line each. Add or remove lines as you like.
   openingHours: [
-    "Monday to Friday: [hours: to be supplied]",
-    "Saturday: [hours: to be supplied]",
-    "Sunday and public holidays: [closed / hours: to be supplied]"
+    "Monday to Friday: 9am to 5pm",
+    "Saturday: 9am to 1pm",
+    "Sunday: Closed"
   ],
 
   // ADDRESS
@@ -48,9 +48,16 @@ window.SITE_SETTINGS = {
   websiteUrl: "https://www.example.com.au",
 
   // SKILLS CHECK FORM: where should form answers go?
-  //   "netlify"   = Netlify Forms (works by itself if you publish on Netlify)
+  //   "auto"      = RECOMMENDED. Works on any web host. Answers are emailed to
+  //                 the email address above (using the free FormSubmit service).
+  //                 The very first time someone sends the form, FormSubmit emails
+  //                 you an "Activate Form" button. Click it once and you're done.
+  //                 On a netlify.app address it uses Netlify Forms instead.
+  //   "netlify"   = Netlify Forms only (use this if your own domain is on Netlify)
   //   "formspree" = Formspree, also paste your Formspree link below
   //   "email"     = opens the visitor's email app with their answers
-  formService: "netlify",
+  // If sending ever fails, the visitor's email app opens with their answers
+  // ready to send, so no enquiry is lost.
+  formService: "auto",
   formspreeLink: ""   // e.g. "https://formspree.io/f/abcdwxyz"
 };
