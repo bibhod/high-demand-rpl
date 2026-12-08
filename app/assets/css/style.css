@@ -484,7 +484,7 @@ legend { font: 700 1.05rem var(--font-head); color: var(--navy); margin-bottom: 
 .progress-fill { height: 100%; width: 25%; background: linear-gradient(90deg, var(--orange), #FFA24D); border-radius: 999px; transition: width .3s ease; }
 .progress-steps { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: .8rem; color: var(--muted); text-align: center; }
 .progress-steps li.done, .progress-steps li.current { color: var(--navy); font-weight: 700; }
-.form-step h2 { font-size: 1.45rem; margin-bottom: 6px; }
+.form-step h2 { font-size: 1.45rem; margin-bottom: 6px; color: var(--orange-text); }
 .form-step > p { color: var(--muted); }
 .form-step[hidden] { display: none; }
 .form-nav { display: flex; gap: 12px; justify-content: space-between; margin-top: 8px; flex-wrap: wrap-reverse; }
@@ -1125,10 +1125,10 @@ a, button, summary, label { -webkit-tap-highlight-color: rgba(255,122,0,.18); }
 .dropzone:focus-within { outline: 3px solid var(--orange); outline-offset: 2px; }
 .file-pick { display: inline; font-weight: 700; color: var(--navy-3); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; margin: 0; }
 .file-pick:hover { color: var(--orange-text); }
-.file-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.file-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .file-list li { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; background: var(--white); }
 .file-list .file-info { flex: 1; min-width: 0; }
-.file-list .file-name { display: block; font-weight: 600; color: var(--navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-list .file-name { display: block; font-weight: 600; color: var(--navy); overflow-wrap: anywhere; line-height: 1.35; }
 .file-list .file-state { display: block; font-size: .88rem; color: var(--muted); }
 .file-list li.done .file-state { color: var(--success); }
 .file-list li.error { border-color: #F5C2BC; background: #FDECEA; }
