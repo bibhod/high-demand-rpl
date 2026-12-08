@@ -77,4 +77,4 @@ The home page photo (assets/img/hero-person) is cut from your poster and colour-
 ## Files you don't need to upload
 
 These are helpers for building and checking the site. Your website works without them:
-`main.py` (opens a preview, or takes a test picture), `MECHANICS.md`, `mechanics.json`, `README.md`, `PUBLISHING-GUIDE.md`, `CREDITS.md`.
+`README.md`, `PUBLISHING-GUIDE.md`, `CREDITS.md`. (On your computer there are also a few builder files, `main.py`, `MECHANICS.md` and `mechanics.json`. They are not on GitHub and are not needed for the website.)

@@ -4,10 +4,10 @@ This website is a set of ordinary files. You can put it online for free in about
 
 ## Download all the files
 
-Your project is kept in two places, laid out the same way:
+Your website is kept in two places:
 
-- **On this computer:** the folder `Downloads\RPL`. The website itself is the `app` folder inside it. Copy the whole `RPL` folder to a USB stick, Google Drive, OneDrive or Dropbox to keep a backup.
-- **On GitHub:** https://github.com/bibhod/high-demand-rpl. To download everything as one file, open that page, click the green **Code** button, then **Download ZIP**. Right-click the ZIP and choose **Extract All**. The website is in the `app` folder (the one with index.html in it). The other folders are notes and files from building the site; you don't need to upload them to a web host.
+- **On this computer:** the folder `Downloads\RPL\app` (the `RPL` folder around it also holds the builder's working files). Copy the `app` folder to a USB stick, Google Drive, OneDrive or Dropbox to keep a backup.
+- **On GitHub:** https://github.com/bibhod/high-demand-rpl. To download everything as one file, open that page, click the green **Code** button, then **Download ZIP**. Right-click the ZIP and choose **Extract All**. The website is in the `app` folder (the one with index.html in it). GitHub holds only the website files, so everything in that folder is what goes online.
 
 Note: this GitHub repository is **public**, so anyone with the link can see the files. To make it private, open the repository on GitHub → **Settings** → scroll to **Danger Zone** → **Change visibility** → **Private**.
 
