@@ -237,7 +237,14 @@
       var list = qualData[sel.value] || Object.keys(qualData).reduce(function (all, k) { return all.concat(qualData[k]); }, []);
       list.forEach(function (t) { var o = document.createElement("option"); o.value = t; dl.appendChild(o); });
     }
-    if (sel) sel.addEventListener("change", fillList);
+    // A course from another industry (e.g. left over from a link) would block the new suggestions, so clear it
+    function clearMismatch() {
+      if (!qualInput || !sel.value || !qualData[sel.value]) return;
+      var v = qualInput.value.trim();
+      var listed = Object.keys(qualData).some(function (k) { return qualData[k].indexOf(v) !== -1; });
+      if (v && listed && qualData[sel.value].indexOf(v) === -1) qualInput.value = "";
+    }
+    if (sel) sel.addEventListener("change", function () { clearMismatch(); fillList(); });
     fillList();
 
     function setError(field, on) {
