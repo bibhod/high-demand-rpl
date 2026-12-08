@@ -4,23 +4,23 @@ This website is a set of ordinary files. You can put it online for free in about
 
 ## Download all the files
 
-Your website is kept in two places:
+Your project is kept in two places, laid out the same way:
 
-- **On this computer:** the folder `Downloads\RPL\app`. Copy that whole folder to a USB stick, Google Drive, OneDrive or Dropbox to keep a backup.
-- **On GitHub:** https://github.com/bibhod/high-demand-rpl. To download everything as one file, open that page, click the green **Code** button, then **Download ZIP**. Right-click the ZIP and choose **Extract All**. You will get the full website folder with index.html inside.
+- **On this computer:** the folder `Downloads\RPL`. The website itself is the `app` folder inside it. Copy the whole `RPL` folder to a USB stick, Google Drive, OneDrive or Dropbox to keep a backup.
+- **On GitHub:** https://github.com/bibhod/high-demand-rpl. To download everything as one file, open that page, click the green **Code** button, then **Download ZIP**. Right-click the ZIP and choose **Extract All**. The website is in the `app` folder (the one with index.html in it). The other folders are notes and files from building the site; you don't need to upload them to a web host.
 
 Note: this GitHub repository is **public**, so anyone with the link can see the files. To make it private, open the repository on GitHub → **Settings** → scroll to **Danger Zone** → **Change visibility** → **Private**.
 
 ## Putting changes on GitHub later
 
-If you edit files on your computer and want GitHub to have the new version:
+If you edit website files on your computer and want GitHub to have the new version:
 
-1. Open the repository page on GitHub.
+1. Open the repository page on GitHub and click the `app` folder.
 2. Click **Add file → Upload files**.
-3. Open the `app` folder on your computer and drag in only the files you changed from inside it (for example `settings.js` or `index.html`). Don't upload the outer `RPL` folder or the `app` folder itself, or GitHub ends up with a second copy of the site.
+3. From the `app` folder on your computer, drag in the files you changed (for example `settings.js` or `index.html`).
 4. Click **Commit changes**.
 
-Tip: in Netlify you can choose **Add new site → Import an existing project → GitHub** and pick `high-demand-rpl`. After that, every change you put on GitHub goes live by itself.
+Tip: in Netlify you can choose **Add new site → Import an existing project → GitHub**, pick `high-demand-rpl` and type `app` as the **Base directory** (leave the build command empty and set the publish directory to `app`). After that, every change you put on GitHub goes live by itself.
 
 ## Before you publish (5 minutes)
 
