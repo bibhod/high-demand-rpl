@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "values": [
+    {
+      "name": "navy colour",
+      "group": "brand",
+      "value": "#0B2545",
+      "source": "person's request"
+    },
+    {
+      "name": "orange accent colour",
+      "group": "brand",
+      "value": "#FF7A00",
+      "source": "person's request"
+    },
+    {
+      "name": "light grey colour",
+      "group": "brand",
+      "value": "#F4F6F8",
+      "source": "person's request"
+    },
+    {
+      "name": "dark orange for small text on white (WCAG AA)",
+      "group": "brand",
+      "value": "#B04F00",
+      "estimated": true
+    },
+    {
+      "name": "heading font",
+      "group": "brand",
+      "value": "Poppins",
+      "source": "person's request"
+    },
+    {
+      "name": "body font",
+      "group": "brand",
+      "value": "Inter",
+      "source": "person's request"
+    },
+    {
+      "name": "pages",
+      "group": "site",
+      "value": 11,
+      "unit": "pages",
+      "source": "person's request (8 sections + 3 legal pages) plus a 404 page"
+    },
+    {
+      "name": "header height",
+      "group": "layout",
+      "value": 72,
+      "unit": "px",
+      "estimated": true
+    },
+    {
+      "name": "header sticky",
+      "group": "layout",
+      "value": true,
+      "source": "person's request"
+    },
+    {
+      "name": "desktop menu shown from width",
+      "group": "layout",
+      "value": 1120,
+      "unit": "px",
+      "estimated": true
+    },
+    {
+      "name": "header phone shown from width",
+      "group": "layout",
+      "value": 1480,
+      "unit": "px",
+      "estimated": true
+    },
+    {
+      "name": "mobile Call Now bar shown below width",
+      "group": "layout",
+      "value": 900,
+      "unit": "px",
+      "source": "person's request (sticky Call Now on mobile)"
+    },
+    {
+      "name": "content max width",
+      "group": "layout",
+      "value": 1180,
+      "unit": "px",
+      "estimated": true
+    },
+    {
+      "name": "button minimum height",
+      "group": "layout",
+      "value": 56,
+      "unit": "px",
+      "source": "person's request (large buttons)"
+    },
+    {
+      "name": "card corner radius",
+      "group": "layout",
+      "value": 18,
+      "unit": "px",
+      "source": "person's request (rounded cards)"
+    },
+    {
+      "name": "skills check steps",
+      "group": "form",
+      "value": 4,
+      "unit": "steps",
+      "source": "person's request"
+    },
+    {
+      "name": "experience options",
+      "group": "form",
+      "value": "Under 2 years | 3 to 4 years | 5 to 9 years | 10+ years",
+      "source": "person's request"
+    },
+    {
+      "name": "start options",
+      "group": "form",
+      "value": "As soon as possible | Within 1 month | Within 3 months | Just exploring",
+      "source": "person's request"
+    },
+    {
+      "name": "consent checkbox required",
+      "group": "form",
+      "value": true,
+      "source": "person's request"
+    },
+    {
+      "name": "minimum phone digits",
+      "group": "form",
+      "value": 8,
+      "unit": "digits",
+      "estimated": true
+    },
+    {
+      "name": "default form service",
+      "group": "form",
+      "value": "auto",
+      "source": "person's request (button must work)"
+    },
+    {
+      "name": "industries listed",
+      "group": "industries",
+      "value": 9,
+      "unit": "industries",
+      "source": "person's request"
+    },
+    {
+      "name": "qualifications listed",
+      "group": "industries",
+      "value": 82,
+      "unit": "qualifications",
+      "source": "person's request"
+    },
+    {
+      "name": "FAQ questions",
+      "group": "faq",
+      "value": 23,
+      "unit": "questions",
+      "source": "person's request"
+    },
+    {
+      "name": "home FAQ preview questions",
+      "group": "faq",
+      "value": 4,
+      "unit": "questions",
+      "estimated": true
+    },
+    {
+      "name": "postcode shown",
+      "group": "contact",
+      "value": true,
+      "source": "person's request (confirmed 2560)"
+    },
+    {
+      "name": "hero headline",
+      "group": "content",
+      "value": "High Demand RPL: Your Skills Recognised",
+      "source": "person's poster"
+    }
+  ]
+}

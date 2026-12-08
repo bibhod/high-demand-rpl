@@ -1,0 +1,13 @@
+{
+  "id": "unk_755155d34aaab52c",
+  "revision": 3,
+  "question": "Payment plan options, refund/privacy/terms wording, team photos, founder message, and where Skills Check form submissions should go",
+  "severity": "medium",
+  "domain": "content",
+  "status": "blocked",
+  "probes": [
+    "Still open: payment plan text (settings.js paymentPlans) and team photos/names (about.html). Done: privacy, terms and refund policies written; founder message written; form emails info@ via FormSubmit (needs a one-time Activate Form click), with an email-app fallback."
+  ],
+  "evidence_for": [],
+  "evidence_against": []
+}

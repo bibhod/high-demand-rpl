@@ -1,0 +1,14 @@
+{
+  "id": "unk_f0d526863b48e401",
+  "revision": 3,
+  "question": "Real phone, email, ABN and opening hours for High Demand RPL",
+  "severity": "medium",
+  "domain": "content",
+  "status": "resolved",
+  "probes": [
+    "Person supplies phone, email, ABN, hours; type them into settings.js (one place, fills header, footer, contact page, Call Now bar and schema)"
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "resolution": "Person supplied: email info@highdemandrpl.com.au, phone 0431 577 425, ABN 65 647 919 533, hours Mon to Fri 9am to 5pm, Sat 9am to 1pm, Sun closed. Entered in settings.js and as the built-in default text in every page."
+}
