@@ -247,6 +247,156 @@
     if (sel) sel.addEventListener("change", function () { clearMismatch(); fillList(); });
     fillList();
 
+    var online = /^https?:$/.test(location.protocol);
+
+    // ---- Step 3: document uploads (PDF/JPG, 5 MB each, 5 files max). Files upload as soon as they're picked. ----
+    var MAX_BYTES = 5 * 1024 * 1024, MAX_FILES = 5, CHUNK = 2000000;
+    var uploads = [];  // { name, size, parts, id, status: "uploading" | "done" | "error", li }
+    var fileInput = $("#doc-files"), fileList = $("#file-list"), dropzone = $("#dropzone"), uploadError = $("#upload-error");
+    function mb(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1048576).toFixed(1) + " MB"; }
+    function uploadMsg(text) { if (!uploadError) return; uploadError.textContent = text || ""; uploadError.classList.toggle("show", !!text); }
+    function activeUploads() { return uploads.filter(function (u) { return u.status !== "error"; }); }
+    function setFileState(u, status, text, pct) {
+      u.status = status;
+      u.li.className = status;
+      u.li.querySelector(".file-state").textContent = text;
+      var bar = u.li.querySelector(".file-bar");
+      bar.hidden = status !== "uploading";
+      if (pct != null) bar.firstChild.style.width = pct + "%";
+    }
+    function sendChunk(u, i, blob, type) {
+      return new Promise(function (resolve, reject) {
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "/api/upload?part=" + i + "&parts=" + u.parts + (u.id ? "&id=" + encodeURIComponent(u.id) : ""));
+        xhr.setRequestHeader("Content-Type", type);
+        xhr.upload.onprogress = function (e) {
+          if (e.lengthComputable) setFileState(u, "uploading", "Uploading…", Math.round(((i * CHUNK) + e.loaded) / u.size * 100));
+        };
+        xhr.onload = function () {
+          var j = {}; try { j = JSON.parse(xhr.responseText); } catch (e) {}
+          if (xhr.status >= 200 && xhr.status < 300 && j.id) resolve(j.id); else reject(new Error(j.error || "upload_failed"));
+        };
+        xhr.onerror = function () { reject(new Error("network")); };
+        xhr.send(blob);
+      });
+    }
+    function startUpload(u, file) {
+      var type = /\.pdf$/i.test(file.name) ? "application/pdf" : "image/jpeg";
+      var i = 0;
+      function next() {
+        if (u.removed) return;
+        if (i >= u.parts) { setFileState(u, "done", "Uploaded · " + mb(u.size)); return; }
+        sendChunk(u, i, file.slice(i * CHUNK, (i + 1) * CHUNK), type).then(function (id) { u.id = id; i++; next(); }, function (e) {
+          if (u.removed) return;
+          setFileState(u, "error", e.message === "bad_type" ? "Only PDF or JPG files can be uploaded." : "Upload failed. Remove it and try again, or send it to us later.");
+        });
+      }
+      setFileState(u, "uploading", "Uploading…", 0);
+      next();
+    }
+    function addFiles(list) {
+      uploadMsg("");
+      Array.prototype.forEach.call(list, function (file) {
+        var li = document.createElement("li");
+        li.innerHTML = '<div class="file-info"><span class="file-name"></span><span class="file-state"></span><div class="file-bar"><span></span></div></div><button type="button" class="file-remove">Remove</button>';
+        li.querySelector(".file-name").textContent = file.name;
+        var u = { name: file.name, size: file.size, parts: Math.max(1, Math.ceil(file.size / CHUNK)), li: li };
+        li.querySelector(".file-remove").setAttribute("aria-label", "Remove " + file.name);
+        li.querySelector(".file-remove").addEventListener("click", function () {
+          u.removed = true; uploads.splice(uploads.indexOf(u), 1); li.remove(); uploadMsg("");
+        });
+        fileList.appendChild(li);
+        if (!/\.(pdf|jpe?g)$/i.test(file.name) || (file.type && !/^(application\/pdf|image\/jpe?g)$/i.test(file.type))) {
+          uploads.push(u); setFileState(u, "error", "Only PDF or JPG files can be uploaded."); return;
+        }
+        if (file.size > MAX_BYTES) { uploads.push(u); setFileState(u, "error", "This file is " + mb(file.size) + ". Each file must be 5 MB or less."); return; }
+        if (file.size === 0) { uploads.push(u); setFileState(u, "error", "This file is empty."); return; }
+        if (activeUploads().length >= MAX_FILES) { li.remove(); uploadMsg("You can upload up to " + MAX_FILES + " files. Send any others to us later."); return; }
+        uploads.push(u);
+        if (!online) { setFileState(u, "error", "Uploads only work on the live website."); return; }
+        startUpload(u, file);
+      });
+    }
+    if (fileInput) {
+      fileInput.addEventListener("change", function () { addFiles(fileInput.files); fileInput.value = ""; });
+      ["dragenter", "dragover"].forEach(function (ev) { dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.add("drag"); }); });
+      ["dragleave", "drop"].forEach(function (ev) { dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.remove("drag"); }); });
+      dropzone.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); });
+    }
+    function uploadedFiles() {
+      return uploads.filter(function (u) { return u.status === "done"; }).map(function (u) { return { id: u.id, name: u.name, parts: u.parts }; });
+    }
+
+    // ---- Step 4: optional 30-minute appointment ----
+    var bookingBox = $("#booking"), picker = $("#booking-picker"), daysEl = $("#booking-days"), timesEl = $("#booking-times");
+    var bookingStatus = $("#booking-status"), modeBox = $("#booking-mode"), slotInput = $("#booking-slot"), chosen = $("#booking-chosen");
+    var slotDays = null, slotsLoading = false, bookingAvailable = true, pickedDay = null;
+    function wantsBooking() { var r = form.querySelector('input[name="book"]:checked'); return !!r && r.value === "yes" && bookingAvailable; }
+    function bookingLabel() {
+      if (!slotInput || !slotInput.value || !slotDays) return "";
+      for (var i = 0; i < slotDays.length; i++) for (var k = 0; k < slotDays[i].slots.length; k++) {
+        if (slotDays[i].slots[k].key === slotInput.value) return slotDays[i].label + ", " + slotDays[i].slots[k].label + " (30 minutes, Sydney time)";
+      }
+      return "";
+    }
+    function bookingMode() { var r = form.querySelector('input[name="bookingMode"]:checked'); return r ? r.value : "Phone call"; }
+    function pressed(container, btn) { $$("button", container).forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); }); }
+    function showTimes(day) {
+      pickedDay = day.date;
+      timesEl.innerHTML = "";
+      day.slots.forEach(function (s) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = s.label; b.setAttribute("aria-pressed", s.key === slotInput.value ? "true" : "false");
+        b.addEventListener("click", function () {
+          slotInput.value = s.key; pressed(timesEl, b);
+          modeBox.hidden = false; chosen.hidden = false;
+          chosen.textContent = "Selected: " + bookingLabel() + ". It's booked when you send your Skills Check.";
+          bookingBox.classList.remove("invalid");
+        });
+        timesEl.appendChild(b);
+      });
+    }
+    function renderDays() {
+      daysEl.innerHTML = ""; timesEl.innerHTML = "";
+      if (!slotDays.length) { bookingStatus.textContent = "There are no free times in the next 3 weeks. We'll contact you to arrange one."; return; }
+      bookingStatus.textContent = "Choose a day, then a time. Each chat is 30 minutes. Times are Sydney time.";
+      var keep = null;
+      slotDays.forEach(function (day) {
+        var parts = day.label.split(" ");  // "Thu 10 Dec"
+        var b = document.createElement("button");
+        b.type = "button"; b.innerHTML = "<span></span><small></small>";
+        b.firstChild.textContent = parts[0]; b.lastChild.textContent = parts.slice(1).join(" ");
+        b.setAttribute("aria-label", day.label);
+        b.addEventListener("click", function () { pressed(daysEl, b); showTimes(day); });
+        daysEl.appendChild(b);
+        if (day.date === pickedDay) keep = { b: b, day: day };
+      });
+      if (keep) { pressed(daysEl, keep.b); showTimes(keep.day); }
+    }
+    function loadSlots(force) {
+      if (slotsLoading || (slotDays && !force)) return;
+      slotsLoading = true;
+      bookingStatus.textContent = "Loading available times…";
+      var fail = function () {
+        slotsLoading = false; bookingAvailable = false; daysEl.innerHTML = ""; timesEl.innerHTML = "";
+        bookingStatus.textContent = "Online booking isn't available right now. Send your Skills Check and we'll contact you to arrange a time.";
+      };
+      if (!online || !window.fetch) { fail(); return; }
+      fetch("/api/slots", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (j) {
+        slotsLoading = false; bookingAvailable = true; slotDays = j.days || [];
+        if (slotInput.value && !bookingLabel()) { slotInput.value = ""; modeBox.hidden = true; chosen.hidden = true; }
+        renderDays();
+      }).catch(fail);
+    }
+    $$('input[name="book"]', form).forEach(function (r) {
+      r.addEventListener("change", function () {
+        var yes = r.value === "yes" && r.checked;
+        picker.hidden = !yes;
+        bookingBox.classList.remove("invalid");
+        if (yes) loadSlots(false);
+      });
+    });
+
     function setError(field, on) {
       var wrap = field.closest(".field");
       if (wrap) wrap.classList.toggle("invalid", on);
@@ -265,12 +415,18 @@
         var bad1 = !sel.value; setError(sel, bad1); if (bad1) bad(sel);
       } else if (n === 2) {
         if (!checkRadio("experience")) bad(form.querySelector('input[name="experience"]'));
+      } else if (n === 3) {
+        if (uploads.some(function (u) { return u.status === "uploading"; })) { uploadMsg("Please wait for your files to finish uploading."); bad(fileInput); }
       } else if (n === 4) {
         var name = $("#name"), phone = $("#phone"), email = $("#email"), consent = $("#consent");
         var nb = name.value.trim().length < 2; setError(name, nb); if (nb) bad(name);
         var pb = digits(phone.value).replace("+", "").length < 8; setError(phone, pb); if (pb) bad(phone);
         var eb = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()); setError(email, eb); if (eb) bad(email);
         if (!checkRadio("start")) bad(form.querySelector('input[name="start"]'));
+        if (wantsBooking() && !slotInput.value) {
+          bookingBox.classList.add("invalid");
+          bad(timesEl.querySelector("button") || daysEl.querySelector("button") || $("#book-yes"));
+        }
         var cb = !consent.checked; setError(consent, cb); if (cb) bad(consent);
       }
       if (firstBad) firstBad.focus();
@@ -316,10 +472,16 @@
         "Phone: " + (fd.get("phone") || ""),
         "Email: " + (fd.get("email") || ""),
         "Start: " + (fd.get("start") || ""),
+        "Requested appointment: " + requestedAppointment(),
         "Consent: yes"
       ].join("\n");
     }
+    function requestedAppointment() {
+      return wantsBooking() && bookingLabel() ? bookingLabel() + ", " + bookingMode() + " (not yet confirmed: please confirm with them)" : "None, please contact them";
+    }
+    var fallbackNote = "";
     function done(extra, heading) {
+      if (extra == null) extra = fallbackNote;
       if (heading) { var h2 = success.querySelector("h2"); if (h2) h2.textContent = heading; }
       form.hidden = true;
       success.hidden = false;
@@ -363,7 +525,7 @@
           Name: fd.get("name") || "", Phone: fd.get("phone") || "", email: fd.get("email") || "",
           Industry: fd.get("industry") || "", Qualification: fd.get("qualification") || "Not sure",
           Experience: fd.get("experience") || "", Documents: fd.get("documents") || "None ticked",
-          "Wants to start": fd.get("start") || "", Consent: "Yes", Page: location.href
+          "Wants to start": fd.get("start") || "", "Requested appointment": requestedAppointment(), Consent: "Yes", Page: location.href
         };
         fetch("https://formsubmit.co/ajax/" + encodeURIComponent(S.email.trim()), {
           method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data)
@@ -382,11 +544,58 @@
           .then(function (r) { if (r.ok) done(); else viaFormSubmit(); }).catch(viaFormSubmit);
       }
 
-      if (service === "email") viaEmailApp();
-      else if (service === "formspree") viaFormspree();
-      else if (service === "netlify") viaNetlify(viaFormSubmit);
-      else if (/\.netlify\.app$/i.test(location.hostname)) viaNetlify(viaFormSubmit);
-      else viaFormSubmit();
+      // The older ways of sending (answers only: no files, and the appointment is a request, not a booking)
+      function legacy() {
+        var notes = [];
+        if (uploadedFiles().length) notes.push("We couldn't receive your documents online, so please email them to " + (emailIsReal() ? S.email : "us") + ".");
+        if (wantsBooking() && slotInput.value) notes.push("We'll contact you to confirm your appointment time.");
+        fallbackNote = notes.join(" ");
+        if (service === "email") viaEmailApp();
+        else if (service === "formspree") viaFormspree();
+        else if (service === "netlify") viaNetlify(viaFormSubmit);
+        else if (/\.netlify\.app$/i.test(location.hostname)) viaNetlify(viaFormSubmit);
+        else viaFormSubmit();
+      }
+      // Main way: our Netlify Function emails everything (with the documents attached) and books the time
+      function viaApi() {
+        if (!online || !window.fetch) { legacy(); return; }
+        var booked = wantsBooking() && slotInput.value;
+        fetch("/api/skills-check", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: fd.get("name"), phone: fd.get("phone"), email: fd.get("email"),
+            industry: fd.get("industry"), qualification: fd.get("qualification"), experience: fd.get("experience"),
+            documents: fd.get("documents"), start: fd.get("start"), consent: true, page: location.href,
+            files: uploadedFiles(), booking: booked ? slotInput.value : null, bookingMode: booked ? bookingMode() : null,
+            botField: form.querySelector('[name="bot-field"]').value
+          })
+        }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; });
+        }).then(function (res) {
+          var j = res.j || {};
+          if (res.status === 200 && j.ok) {
+            var extra = [];
+            if (j.appointment) extra.push("Your free 30-minute chat is booked for " + j.appointment + " (" + j.mode + "). We've emailed you a confirmation.");
+            if (j.files) extra.push("We received " + j.files + (j.files === 1 ? " document." : " documents."));
+            done(extra.join(" "), j.appointment ? "Thanks! Your chat is booked." : null);
+          } else if (res.status === 409) {
+            submit.disabled = false;
+            slotInput.value = ""; modeBox.hidden = true; chosen.hidden = true;
+            bookingBox.classList.add("invalid");
+            loadSlots(true);
+            alertBox.textContent = "Sorry, that time was just booked by someone else. Please pick another time.";
+            alertBox.classList.add("show");
+            bookingBox.scrollIntoView({ block: "center" });
+          } else if (res.status === 400 && /file|type/.test(j.error || "")) {
+            submit.disabled = false;
+            alertBox.textContent = "One of your documents couldn't be read. Please go back to step 3, remove it and upload it again (PDF or JPG, 5 MB or less).";
+            alertBox.classList.add("show");
+          } else {
+            legacy();  // not set up yet, or the email service failed: don't lose the enquiry
+          }
+        }).catch(legacy);
+      }
+      viaApi();
     });
 
     show(1, false);

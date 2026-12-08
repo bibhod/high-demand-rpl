@@ -102,6 +102,16 @@
               <legend class="visually-hidden">Documents you can provide</legend>
               <div class="option-grid two"><div class="option"><input type="checkbox" id="documents-certs" name="documents" value="Certificates or past qualifications"><label for="documents-certs"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Certificates or past qualifications</label></div><div class="option"><input type="checkbox" id="documents-resume" name="documents" value="Resume"><label for="documents-resume"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Resume</label></div><div class="option"><input type="checkbox" id="documents-photos" name="documents" value="Photos or videos of my work"><label for="documents-photos"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Photos or videos of my work</label></div><div class="option"><input type="checkbox" id="documents-refs" name="documents" value="Reference letters"><label for="documents-refs"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Reference letters</label></div><div class="option"><input type="checkbox" id="documents-payslips" name="documents" value="Payslips or job records"><label for="documents-payslips"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Payslips or job records</label></div><div class="option"><input type="checkbox" id="documents-unsure" name="documents" value="I'm not sure yet"><label for="documents-unsure"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>I'm not sure yet</label></div></div>
             </fieldset>
+            <div class="field upload-field" id="upload-field">
+              <label for="doc-files">Upload your documents <span class="hint">Optional. PDF or JPG files only, up to 5 MB each, 5 files at most. You can also send them to us later.</span></label>
+              <div class="dropzone" id="dropzone">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <p class="mb-0"><strong>Drag files here</strong> or <label for="doc-files" class="file-pick">choose files</label></p>
+                <input id="doc-files" type="file" multiple accept=".pdf,.jpg,.jpeg,application/pdf,image/jpeg" class="visually-hidden" aria-describedby="upload-error">
+              </div>
+              <ul class="file-list" id="file-list" aria-live="polite"></ul>
+              <p class="field-error" id="upload-error" role="alert"></p>
+            </div>
           </div>
 
           <div class="form-step" data-step="4" data-name="Your details" hidden>
@@ -128,6 +138,22 @@
               <legend>How soon do you want to start?</legend>
               <div class="option-grid two"><div class="option"><input type="radio" id="start-asap" name="start" value="As soon as possible" required><label for="start-asap"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>As soon as possible</label></div><div class="option"><input type="radio" id="start-1m" name="start" value="Within 1 month" required><label for="start-1m"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Within 1 month</label></div><div class="option"><input type="radio" id="start-3m" name="start" value="Within 3 months" required><label for="start-3m"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Within 3 months</label></div><div class="option"><input type="radio" id="start-exploring" name="start" value="Just exploring" required><label for="start-exploring"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Just exploring</label></div></div>
               <p class="field-error" id="start-error">Please pick one option.</p>
+            </fieldset>
+            <fieldset class="field booking" id="booking" aria-describedby="booking-error">
+              <legend>Book a free 30-minute chat <span class="hint">Optional. Pick a time that suits you, or skip this and we'll contact you.</span></legend>
+              <div class="option-grid two"><div class="option"><input type="radio" id="book-no" name="book" value="no" checked><label for="book-no"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>No thanks, just contact me</label></div><div class="option"><input type="radio" id="book-yes" name="book" value="yes"><label for="book-yes"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Yes, book a time</label></div></div>
+              <div class="booking-picker" id="booking-picker" hidden>
+                <p class="booking-status note" id="booking-status" aria-live="polite">Loading available times…</p>
+                <div class="booking-days" id="booking-days" role="group" aria-label="Choose a day"></div>
+                <div class="booking-times" id="booking-times" role="group" aria-label="Choose a time"></div>
+                <div class="booking-mode" id="booking-mode" hidden>
+                  <p class="booking-sub">How would you like to talk?</p>
+                  <div class="option-grid two"><div class="option"><input type="radio" id="mode-phone" name="bookingMode" value="Phone call" checked><label for="mode-phone"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Phone call</label></div><div class="option"><input type="radio" id="mode-office" name="bookingMode" value="In person at our Campbelltown office"><label for="mode-office"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>In person at our office</label></div></div>
+                </div>
+                <input type="hidden" name="booking" id="booking-slot" value="">
+                <p class="booking-chosen" id="booking-chosen" hidden></p>
+              </div>
+              <p class="field-error" id="booking-error">Please choose a day and time, or pick "No thanks".</p>
             </fieldset>
             <div class="privacy-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><p class="mb-0">Your privacy matters. We only use your details to contact you about RPL. With your OK, we may share them with a partner RTO to assess you. We never sell your details. Read our <a href="privacy-policy.html">Privacy Policy</a>.</p></div>
             <div class="field">

@@ -1116,3 +1116,46 @@ a, button, summary, label { -webkit-tap-highlight-color: rgba(255,122,0,.18); }
   .legal-table tbody tr:nth-child(even) td { background: #fff; }
   .legal-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font: 700 .72rem var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--orange-text); }
 }
+
+/* ---------- Skills Check: document upload ---------- */
+.dropzone { display: flex; align-items: center; gap: 14px; border: 2px dashed #B9C4D3; border-radius: var(--radius-sm); padding: 18px; background: var(--grey); color: var(--muted); transition: border-color .15s, background .15s; }
+.dropzone .icon { width: 28px; height: 28px; color: var(--orange-text); flex: none; }
+.dropzone strong { color: var(--navy); }
+.dropzone.drag { border-color: var(--orange); background: #FFF6EC; }
+.dropzone:focus-within { outline: 3px solid var(--orange); outline-offset: 2px; }
+.file-pick { display: inline; font-weight: 700; color: var(--navy-3); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; margin: 0; }
+.file-pick:hover { color: var(--orange-text); }
+.file-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.file-list li { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; background: var(--white); }
+.file-list .file-info { flex: 1; min-width: 0; }
+.file-list .file-name { display: block; font-weight: 600; color: var(--navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-list .file-state { display: block; font-size: .88rem; color: var(--muted); }
+.file-list li.done .file-state { color: var(--success); }
+.file-list li.error { border-color: #F5C2BC; background: #FDECEA; }
+.file-list li.error .file-state { color: var(--error); font-weight: 600; }
+.file-bar { height: 4px; border-radius: 2px; background: var(--line); margin-top: 6px; overflow: hidden; }
+.file-bar span { display: block; height: 100%; width: 0; background: var(--orange); transition: width .2s; }
+.file-remove { flex: none; border: 0; background: transparent; color: var(--navy); font: 600 .9rem var(--font-body); padding: 8px; border-radius: 8px; cursor: pointer; }
+.file-remove:hover { background: var(--grey); }
+.upload-field .field-error { display: none; }
+.upload-field .field-error.show { display: block; }
+
+/* ---------- Skills Check: appointment booking ---------- */
+.form-card { min-width: 0; }  /* grid item: let the scrolling day strip scroll instead of widening the page */
+.booking legend { font-weight: 700; color: var(--navy); margin-bottom: 10px; padding: 0; }
+.booking legend .hint { font-family: var(--font-body); }
+.booking-picker { margin-top: 16px; }
+.booking-sub { font-weight: 700; color: var(--navy); margin: 16px 0 8px; font-size: .97rem; }
+.booking-days { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; }
+.booking-days button, .booking-times button {
+  font: 600 .95rem var(--font-body); color: var(--navy); background: var(--white);
+  border: 1.5px solid var(--line); border-radius: var(--radius-sm); cursor: pointer;
+}
+.booking-days button { flex: none; min-width: 84px; padding: 10px 12px; scroll-snap-align: start; line-height: 1.25; }
+.booking-days button small { display: block; font-weight: 400; color: var(--muted); font-size: .82rem; }
+.booking-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 8px; }
+.booking-times button { padding: 10px 6px; }
+.booking-days button:hover, .booking-times button:hover { border-color: var(--navy); }
+.booking-days button[aria-pressed="true"], .booking-times button[aria-pressed="true"] { border-color: var(--orange); background: #FFF6EC; box-shadow: inset 0 0 0 1px var(--orange); }
+.booking-chosen { margin: 14px 0 0; padding: 12px 14px; border-radius: var(--radius-sm); background: #EAF6EF; color: var(--success); font-weight: 600; }
+.booking.invalid .booking-times, .booking.invalid .booking-days { outline: 2px solid var(--error); outline-offset: 4px; border-radius: 8px; }

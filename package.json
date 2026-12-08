@@ -1,0 +1,9 @@
+{
+  "name": "high-demand-rpl",
+  "private": true,
+  "type": "module",
+  "description": "Website files are in app/. Netlify Functions for the Skills Check are in netlify/functions/.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}
