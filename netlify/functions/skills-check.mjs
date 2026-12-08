@@ -4,14 +4,14 @@
 // Netlify environment variables (Project configuration > Environment variables):
 //   RESEND_API_KEY  required. From resend.com > API Keys.
 //   EMAIL_FROM      optional. Default "High Demand RPL <bookings@highdemandrpl.com.au>" (domain must be verified in Resend).
-//   NOTIFY_EMAIL    optional. Where submissions go. Default "info@highdemandrpl.com.au".
+//   NOTIFY_EMAIL    optional. Where submissions (bookings + documents) go. Default "highdemandrpl@outlook.com".
 //   EMAIL_DRY_RUN   optional, for local testing only: "1" logs the email instead of sending it.
 import {
   MAX_FILE_BYTES, MAX_FILES, MAX_PARTS, SLOT_MINUTES,
   bookingsStore, findSlot, isUploadId, json, slotKey, slotLabel, uploadsStore
 } from "../lib/shared.mjs";
 
-const NOTIFY = () => process.env.NOTIFY_EMAIL || "info@highdemandrpl.com.au";
+const NOTIFY = () => process.env.NOTIFY_EMAIL || "highdemandrpl@outlook.com";
 const FROM = () => process.env.EMAIL_FROM || "High Demand RPL <bookings@highdemandrpl.com.au>";
 const DRY_RUN = () => process.env.EMAIL_DRY_RUN === "1";
 const MODES = ["Phone call", "In person at our Campbelltown office"];
