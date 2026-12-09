@@ -2,5 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /social-kit/
 
-# Change example.com.au to your real domain once it is connected:
-Sitemap: https://www.example.com.au/sitemap.xml
+Sitemap: https://highdemandrpl.com.au/sitemap.xml

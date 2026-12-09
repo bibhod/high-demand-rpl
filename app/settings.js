@@ -45,7 +45,7 @@ window.SITE_SETTINGS = {
 
   // WEBSITE ADDRESS: put your real domain here once you have one
   // (used for Google info). Example: "https://www.highdemandrpl.com.au"
-  websiteUrl: "https://www.example.com.au",
+  websiteUrl: "https://highdemandrpl.com.au",
 
   // TESTIMONIALS live in testimonials-data.js (next to this file).
   // Optional: your Google reviews page, e.g. "https://g.page/r/xxxx/review". Leave "" to hide the link.
