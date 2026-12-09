@@ -1251,3 +1251,10 @@ body.has-chat .to-top { bottom: calc(164px + env(safe-area-inset-bottom)); }
 .chat-note { margin: 0; padding: 0 14px 12px; background: var(--white); font-size: .75rem; line-height: 1.4; color: var(--muted); }
 .chat-note a { color: var(--orange-text); font-weight: 600; }
 @media print { .chat-launch, .chat-panel { display: none !important; } }
+
+/* Social media icons in the footer */
+.footer-social { list-style: none; padding: 0; margin: 22px 0 0; display: flex; gap: 10px; }
+.footer-social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: var(--white); transition: background .15s, color .15s, transform .15s; }
+.footer-social a:hover { background: var(--orange); color: var(--navy); transform: translateY(-2px); text-decoration: none; }
+.footer-social a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.footer-social svg { width: 20px; height: 20px; fill: currentColor; }

@@ -51,6 +51,14 @@ window.SITE_SETTINGS = {
   // Optional: your Google reviews page, e.g. "https://g.page/r/xxxx/review". Leave "" to hide the link.
   googleReviewsUrl: "",
 
+  // SOCIAL MEDIA: full links to your pages. Shown as icons in the footer of every page.
+  // Leave a link as "" to hide that icon.
+  social: {
+    facebook: "https://www.facebook.com/profile.php?id=61597323274415",
+    instagram: "https://www.instagram.com/highdemandrpl/",
+    tiktok: "https://www.tiktok.com/@highdemandrpl"
+  },
+
   // SKILLS CHECK FORM: where should form answers go?
   //   "auto"      = RECOMMENDED. Works on any web host. Answers are emailed to
   //                 the email address above (using the free FormSubmit service).

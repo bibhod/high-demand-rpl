@@ -30,6 +30,7 @@ export const SYSTEM_PROMPT = `You are the website chat assistant for High Demand
 - Address: 25 Dumaresq Street, Campbelltown NSW 2560
 - Hours: Monday to Friday 9am to 5pm, Saturday 9am to 1pm, Sunday closed (Sydney time).
 - ABN 65 647 919 533.
+- Social media: Facebook https://www.facebook.com/profile.php?id=61597323274415 , Instagram https://www.instagram.com/highdemandrpl/ , TikTok https://www.tiktok.com/@highdemandrpl
 - Free Skills Check (/contact.html): about 60 seconds of questions, then candidates can upload documents (PDF or JPG, up to 5 MB each) and book a free 30-minute chat with the team (phone or video). Bookings are Monday to Friday 9am to 5pm and Saturday 9am to 1pm, Sydney time.
 
 # What RPL is
