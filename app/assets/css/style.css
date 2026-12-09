@@ -1161,3 +1161,19 @@ a, button, summary, label { -webkit-tap-highlight-color: rgba(255,122,0,.18); }
 .booking-days button[aria-pressed="true"], .booking-times button[aria-pressed="true"] { border-color: var(--orange); background: #FFF6EC; box-shadow: inset 0 0 0 1px var(--orange); }
 .booking-chosen { margin: 14px 0 0; padding: 12px 14px; border-radius: var(--radius-sm); background: #EAF6EF; color: var(--success); font-weight: 600; }
 .booking.invalid .booking-times, .booking.invalid .booking-days { outline: 2px solid var(--error); outline-offset: 4px; border-radius: 8px; }
+
+/* ---------- Home page testimonials (content comes from settings.js) ---------- */
+.testi-grid { display: grid; gap: 22px; }
+@media (min-width: 700px) { .testi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .testi-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.testi-card { display: flex; flex-direction: column; margin: 0; border-top: 5px solid var(--orange); }
+.testi-stars { display: flex; gap: 3px; color: var(--orange); margin-bottom: 14px; }
+.testi-stars .icon { width: 19px; height: 19px; fill: currentColor; stroke: none; }
+.testi-stars .icon.off { color: #D5DCE5; }
+.testi-card blockquote { margin: 0 0 22px; flex: 1; font-size: 1.06rem; line-height: 1.6; color: var(--text); }
+.testi-card blockquote::before { content: "\201C"; display: block; font: 800 3rem/0.7 var(--font-head); color: var(--orange); margin-bottom: 8px; }
+.testi-card figcaption { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.testi-avatar { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--navy); color: var(--orange); font: 700 1.15rem var(--font-head); flex: none; }
+.testi-name { display: block; font-weight: 700; color: var(--navy); }
+.testi-meta { display: block; font-size: .9rem; color: var(--muted); line-height: 1.4; }
+.testi-more { text-align: center; margin: 32px 0 0; }

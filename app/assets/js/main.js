@@ -625,8 +625,46 @@
     items.forEach(function (el) { if (el.classList.contains("anim")) io.observe(el); });
   }
 
+  /* ---------- Testimonials (home page), from settings.js ---------- */
+  function setupTestimonials() {
+    var section = $("#testimonials"), grid = $("#testi-grid");
+    if (!section || !grid) return;
+    var list = (Array.isArray(S.testimonials) ? S.testimonials : []).filter(function (t) {
+      return t && !isPlaceholder(t.quote) && !isPlaceholder(t.name) && String(t.quote).trim() && String(t.name).trim();
+    });
+    if (!list.length) return;  // nothing real yet: keep the section hidden
+    var star = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+    list.forEach(function (t) {
+      var fig = document.createElement("figure");
+      fig.className = "card testi-card";
+      var rating = Math.round(Number(t.rating));
+      if (rating >= 1 && rating <= 5) {
+        var stars = document.createElement("div");
+        stars.className = "testi-stars"; stars.setAttribute("role", "img"); stars.setAttribute("aria-label", rating + " out of 5 stars");
+        for (var i = 1; i <= 5; i++) stars.insertAdjacentHTML("beforeend", i <= rating ? star : star.replace('class="icon"', 'class="icon off"'));
+        fig.appendChild(stars);
+      }
+      var q = document.createElement("blockquote"); q.textContent = String(t.quote).trim(); fig.appendChild(q);
+      var cap = document.createElement("figcaption");
+      var av = document.createElement("span"); av.className = "testi-avatar"; av.setAttribute("aria-hidden", "true"); av.textContent = String(t.name).trim().charAt(0).toUpperCase();
+      var who = document.createElement("span");
+      var nm = document.createElement("span"); nm.className = "testi-name"; nm.textContent = String(t.name).trim();
+      var meta = [t.trade, t.qualification, t.suburb].filter(function (v) { return v && !isPlaceholder(v); }).join(" · ");
+      who.appendChild(nm);
+      if (meta) { var mt = document.createElement("span"); mt.className = "testi-meta"; mt.textContent = meta; who.appendChild(mt); }
+      cap.appendChild(av); cap.appendChild(who); fig.appendChild(cap);
+      grid.appendChild(fig);
+    });
+    if (list.length % 3 === 0 || list.length > 4) grid.classList.add("three");
+    if (S.googleReviewsUrl && /^https:\/\//.test(S.googleReviewsUrl)) {
+      $("#testi-more-link").href = S.googleReviewsUrl; $("#testi-more").hidden = false;
+    }
+    section.hidden = false;
+  }
+
   function init() {
     applySettings();
+    setupTestimonials();
     setupHeader();
     setupFilter();
     setupFaq();
