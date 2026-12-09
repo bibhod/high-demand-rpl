@@ -1254,7 +1254,20 @@ body.has-chat .to-top { bottom: calc(164px + env(safe-area-inset-bottom)); }
 
 /* Social media icons in the footer */
 .footer-social { list-style: none; padding: 0; margin: 22px 0 0; display: flex; gap: 10px; }
-.footer-social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: var(--white); transition: background .15s, color .15s, transform .15s; }
+.footer-social a { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: var(--white); transition: background .15s, color .15s, transform .15s; }
 .footer-social a:hover { background: var(--orange); color: var(--navy); transform: translateY(-2px); text-decoration: none; }
 .footer-social a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .footer-social svg { width: 20px; height: 20px; fill: currentColor; }
+/* Name of the app above each icon on hover or keyboard focus */
+.footer-social a::after {
+  content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 10px);
+  padding: 5px 10px; border-radius: 8px; background: var(--white); color: var(--navy);
+  font: 600 .8rem/1.2 var(--font-body); white-space: nowrap; box-shadow: var(--shadow);
+  pointer-events: none; opacity: 0; transform: translate(-50%, 4px); transition: opacity .15s, transform .15s;
+}
+.footer-social a::before {
+  content: ""; position: absolute; left: 50%; bottom: calc(100% + 4px); border: 6px solid transparent; border-bottom: 0;
+  border-top-color: var(--white); pointer-events: none; opacity: 0; transform: translate(-50%, 4px); transition: opacity .15s, transform .15s;
+}
+.footer-social a:hover::after, .footer-social a:focus-visible::after,
+.footer-social a:hover::before, .footer-social a:focus-visible::before { opacity: 1; transform: translate(-50%, 0); }

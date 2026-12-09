@@ -83,7 +83,7 @@
       ul.setAttribute("aria-label", "Follow us");
       links.forEach(function (s) {
         var li = document.createElement("li"), a = document.createElement("a");
-        a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+        a.href = s.url; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("data-tip", s.name);
         a.setAttribute("aria-label", (S.businessName || "High Demand RPL") + " on " + s.name + " (opens in a new tab)");
         a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + s.icon + '"/></svg>';
         li.appendChild(a); ul.appendChild(li);
