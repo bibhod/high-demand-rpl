@@ -76,8 +76,8 @@
     $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
     // Social media icons in the footer
-    var links = socialLinks(), about = $(".footer-about");
-    if (links.length && about && !$(".footer-social", about)) {
+    var links = socialLinks(), contact = $(".site-footer .footer-contact");
+    if (links.length && contact && !$(".footer-social")) {
       var ul = document.createElement("ul");
       ul.className = "footer-social";
       ul.setAttribute("aria-label", "Follow us");
@@ -88,7 +88,7 @@
         a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + s.icon + '"/></svg>';
         li.appendChild(a); ul.appendChild(li);
       });
-      about.appendChild(ul);
+      contact.parentNode.insertBefore(ul, contact.nextSibling);
     }
   }
 
