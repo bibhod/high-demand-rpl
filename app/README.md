@@ -61,11 +61,18 @@ The home page photo (assets/img/hero-person) is cut from your poster and colour-
 
 ## Things still to supply
 
-- Phone, email, ABN and opening hours (in settings.js)
 - Payment plan options (in settings.js, `paymentPlans`)
-- Privacy Policy, Terms and Refund Policy wording
-- Founder message, founder photo and team photos (about.html)
+- Team photos (about.html)
 - Your domain name (settings.js `websiteUrl`, plus robots.txt and sitemap.xml)
+
+## Social media
+
+Your Facebook, Instagram and TikTok links are in **settings.js** under `social`. They show as
+icons in the footer of every page. Leave a link as "" to hide that icon.
+
+The folder **social-kit** has ready-to-paste text for all three apps (bios, About text, first
+post captions) and pictures sized for each one. Open **social-kit/SOCIAL-MEDIA-KIT.md** and
+follow the steps. The social-kit folder is hidden from Google, and you do not need to upload it.
 
 ## Built-in features
 
@@ -77,4 +84,4 @@ The home page photo (assets/img/hero-person) is cut from your poster and colour-
 ## Files you don't need to upload
 
 These are helpers for building and checking the site. Your website works without them:
-`README.md`, `PUBLISHING-GUIDE.md`, `CREDITS.md`. (On your computer there are also a few builder files, `main.py`, `MECHANICS.md` and `mechanics.json`. They are not on GitHub and are not needed for the website.)
+`README.md`, `PUBLISHING-GUIDE.md`, `CREDITS.md` and the `social-kit` folder. (On your computer there are also a few builder files, `main.py`, `MECHANICS.md` and `mechanics.json`. They are not on GitHub and are not needed for the website.)
