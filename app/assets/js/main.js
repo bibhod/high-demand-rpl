@@ -669,6 +669,190 @@
     }
   }
 
+  /* ---------- 3d. "Chat with us" AI assistant (answers come from /api/chat) ---------- */
+  function setupChat() {
+    if ($(".chat-launch")) return;
+    var KEY = "hdr-chat";
+    var SUGGEST = [
+      "What is RPL?",
+      "Which qualification suits my experience?",
+      "What evidence do I need?",
+      "How much does it cost?"
+    ];
+    var history = [];
+    try { history = JSON.parse(sessionStorage.getItem(KEY) || "[]"); } catch (e) { history = []; }
+    var busy = false;
+
+    var launch = document.createElement("button");
+    launch.type = "button";
+    launch.className = "chat-launch";
+    launch.setAttribute("aria-expanded", "false");
+    launch.setAttribute("aria-controls", "chat-panel");
+    launch.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Chat with us</span>';
+
+    var panel = document.createElement("section");
+    panel.className = "chat-panel";
+    panel.id = "chat-panel";
+    panel.hidden = true;
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-labelledby", "chat-title");
+    panel.innerHTML =
+      '<header class="chat-head">' +
+        '<div><h2 id="chat-title">Chat with us</h2><p>AI assistant for RPL questions</p></div>' +
+        '<button type="button" class="chat-close" aria-label="Close chat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
+      '</header>' +
+      '<div class="chat-log" aria-live="polite"></div>' +
+      '<div class="chat-suggest"></div>' +
+      '<form class="chat-form" novalidate>' +
+        '<label class="visually-hidden" for="chat-input">Your question</label>' +
+        '<textarea id="chat-input" rows="1" maxlength="1500" placeholder="Ask about RPL…"></textarea>' +
+        '<button type="submit" class="chat-send" aria-label="Send"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>' +
+      '</form>' +
+      '<p class="chat-note">General guidance from an AI assistant, not a promise of a result. Please don\'t share personal details here. Prefer a person? Call <a data-chat-phone href="#"></a> or start the <a href="/contact.html">free Skills Check</a>.</p>';
+
+    document.body.appendChild(panel);
+    document.body.appendChild(launch);
+    document.body.classList.add("has-chat");
+
+    var log = $(".chat-log", panel), form = $(".chat-form", panel), input = $("#chat-input", panel);
+    var suggest = $(".chat-suggest", panel), sendBtn = $(".chat-send", panel);
+    var phoneLink = $("[data-chat-phone]", panel);
+    if (phoneIsReal()) { phoneLink.textContent = S.phone; phoneLink.href = telHref(); }
+    else { phoneLink.textContent = "us"; phoneLink.href = "/contact.html"; }
+
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    // Light formatting for replies: paragraphs, bullet lists, **bold**, and links to this site, phone and email.
+    function format(text) {
+      var html = esc(text)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\[([^\]]+)\]\((\/[\w\-./#?=]*)\)/g, '<a href="$2">$1</a>')
+        .replace(/(^|[\s(])(\/[\w\-]+\.html(?:#[\w\-]+)?)/g, '$1<a href="$2">$2</a>')
+        .replace(/\b(0\d{3} \d{3} \d{3})\b/g, function (m) { return '<a href="tel:+61' + m.replace(/\D/g, "").slice(1) + '">' + m + "</a>"; })
+        .replace(/\b([\w.+-]+@[\w-]+\.[\w.]+\w)\b/g, '<a href="mailto:$1">$1</a>');
+      var out = [], list = null;
+      html.split(/\n/).forEach(function (line) {
+        var m = line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)$/);
+        if (m) { if (!list) { list = []; out.push(list); } list.push(m[1]); return; }
+        list = null;
+        if (line.trim()) out.push(line);
+        else out.push("");
+      });
+      var res = "", para = [];
+      function flush() { if (para.length) { res += "<p>" + para.join("<br>") + "</p>"; para = []; } }
+      out.forEach(function (o) {
+        if (Array.isArray(o)) { flush(); res += "<ul>" + o.map(function (li) { return "<li>" + li + "</li>"; }).join("") + "</ul>"; }
+        else if (o === "") flush();
+        else para.push(o);
+      });
+      flush();
+      return res;
+    }
+
+    function bubble(role, text) {
+      var b = document.createElement("div");
+      b.className = "chat-msg " + (role === "user" ? "from-user" : "from-bot");
+      if (role === "user") b.textContent = text; else b.innerHTML = format(text);
+      log.appendChild(b);
+      log.scrollTop = log.scrollHeight;
+      return b;
+    }
+    function save() { try { sessionStorage.setItem(KEY, JSON.stringify(history.slice(-20))); } catch (e) {} }
+
+    function renderStart() {
+      log.innerHTML = "";
+      bubble("assistant", "Hi! I can answer questions about RPL: how it works, which qualification may suit your experience, what evidence you need and what happens next. What would you like to know?");
+      history.forEach(function (m) { bubble(m.role, m.content); });
+      suggest.innerHTML = "";
+      if (!history.length) SUGGEST.forEach(function (q) {
+        var c = document.createElement("button");
+        c.type = "button"; c.className = "chat-chip"; c.textContent = q;
+        c.addEventListener("click", function () { ask(q); });
+        suggest.appendChild(c);
+      });
+    }
+
+    var PROBLEM = {
+      limit: "You've reached today's chat limit. Please call us or start the free Skills Check and a real person will help.",
+      busy: "Sorry, the assistant is busy right now. Please try again in a minute, or call us.",
+      refusal: "Sorry, I can't help with that one. For anything else about RPL, just ask, or call the team.",
+      error: "Sorry, something went wrong. Please try again, or call us."
+    };
+
+    function ask(text) {
+      text = String(text || "").trim();
+      if (!text || busy) return;
+      busy = true; sendBtn.disabled = true; suggest.innerHTML = "";
+      history.push({ role: "user", content: text.slice(0, 1500) });
+      save();
+      bubble("user", text);
+      var b = bubble("assistant", "");
+      b.classList.add("typing");
+      b.innerHTML = '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+      var reply = "";
+
+      function finish(problem) {
+        b.classList.remove("typing");
+        if (problem) {
+          history.pop(); // forget the unanswered question so the next try starts clean
+          b.classList.add("is-error");
+          b.innerHTML = format((reply ? reply + "\n\n" : "") + (PROBLEM[problem] || PROBLEM.error));
+        } else {
+          b.innerHTML = format(reply);
+          history.push({ role: "assistant", content: reply });
+        }
+        save();
+        busy = false; sendBtn.disabled = false;
+        log.scrollTop = log.scrollHeight;
+      }
+
+      fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history })
+      }).then(function (res) {
+        if (!res.ok || !res.body) {
+          return res.json().catch(function () { return {}; }).then(function (j) {
+            finish(res.status === 429 ? "limit" : (j && j.error === "not_configured") ? "busy" : "error");
+          });
+        }
+        var reader = res.body.getReader(), dec = new TextDecoder();
+        function pump() {
+          return reader.read().then(function (r) {
+            if (r.done) {
+              var cut = reply.indexOf("\u0000ERR:");
+              if (cut >= 0) { var code = reply.slice(cut + 5).trim(); reply = reply.slice(0, cut).trim(); return finish(code); }
+              if (!reply.trim()) return finish("error");
+              return finish();
+            }
+            reply += dec.decode(r.value, { stream: true });
+            if (reply.indexOf("\u0000") < 0) {
+              b.classList.remove("typing");
+              b.innerHTML = format(reply);
+              log.scrollTop = log.scrollHeight;
+            }
+            return pump();
+          });
+        }
+        return pump();
+      }).catch(function () { finish(reply ? null : "error"); });
+    }
+
+    function open(state) {
+      panel.hidden = !state;
+      launch.setAttribute("aria-expanded", String(state));
+      document.body.classList.toggle("chat-open", state);
+      if (state) { if (!log.childNodes.length) renderStart(); input.focus(); log.scrollTop = log.scrollHeight; }
+      else launch.focus();
+    }
+    launch.addEventListener("click", function () { open(panel.hidden); });
+    $(".chat-close", panel).addEventListener("click", function () { open(false); });
+    panel.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
+    form.addEventListener("submit", function (e) { e.preventDefault(); var t = input.value; input.value = ""; input.style.height = ""; ask(t); });
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit")); } });
+    input.addEventListener("input", function () { input.style.height = ""; input.style.height = Math.min(input.scrollHeight, 120) + "px"; });
+    $$('[data-open-chat]').forEach(function (el) { el.addEventListener("click", function (e) { e.preventDefault(); open(true); }); });
+  }
+
   function init() {
     applySettings();
     setupTestimonials();
@@ -676,6 +860,7 @@
     setupFilter();
     setupFaq();
     setupScrollHelpers();
+    setupChat();
     setupForm();
     setupAnimations();
   }
