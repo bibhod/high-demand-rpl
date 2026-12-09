@@ -625,41 +625,48 @@
     items.forEach(function (el) { if (el.classList.contains("anim")) io.observe(el); });
   }
 
-  /* ---------- Testimonials (home page), from settings.js ---------- */
+  /* ---------- Testimonials: featured on the home page, all on testimonials.html (data: testimonials-data.js) ---------- */
   function setupTestimonials() {
-    var section = $("#testimonials"), grid = $("#testi-grid");
-    if (!section || !grid) return;
-    var list = (Array.isArray(S.testimonials) ? S.testimonials : []).filter(function (t) {
-      return t && !isPlaceholder(t.quote) && !isPlaceholder(t.name) && String(t.quote).trim() && String(t.name).trim();
+    var all = (Array.isArray(window.TESTIMONIALS) ? window.TESTIMONIALS : []).filter(function (t) {
+      return t && t.quote && t.name && !isPlaceholder(t.quote) && !isPlaceholder(t.name);
     });
-    if (!list.length) return;  // nothing real yet: keep the section hidden
-    var star = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
-    list.forEach(function (t) {
-      var fig = document.createElement("figure");
-      fig.className = "card testi-card";
-      var rating = Math.round(Number(t.rating));
-      if (rating >= 1 && rating <= 5) {
-        var stars = document.createElement("div");
-        stars.className = "testi-stars"; stars.setAttribute("role", "img"); stars.setAttribute("aria-label", rating + " out of 5 stars");
-        for (var i = 1; i <= 5; i++) stars.insertAdjacentHTML("beforeend", i <= rating ? star : star.replace('class="icon"', 'class="icon off"'));
-        fig.appendChild(stars);
-      }
-      var q = document.createElement("blockquote"); q.textContent = String(t.quote).trim(); fig.appendChild(q);
-      var cap = document.createElement("figcaption");
-      var av = document.createElement("span"); av.className = "testi-avatar"; av.setAttribute("aria-hidden", "true"); av.textContent = String(t.name).trim().charAt(0).toUpperCase();
-      var who = document.createElement("span");
-      var nm = document.createElement("span"); nm.className = "testi-name"; nm.textContent = String(t.name).trim();
-      var meta = [t.trade, t.qualification, t.suburb].filter(function (v) { return v && !isPlaceholder(v); }).join(" · ");
-      who.appendChild(nm);
-      if (meta) { var mt = document.createElement("span"); mt.className = "testi-meta"; mt.textContent = meta; who.appendChild(mt); }
+    if (!all.length) return;
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function card(t) {
+      var fig = el("figure", "card testi-card");
+      fig.appendChild(el("blockquote", null, t.quote));
+      var cap = el("figcaption");
+      var initial = String(t.name).replace(/^[A-Z]\.\s*/, "").charAt(0) || String(t.name).charAt(0);
+      var av = el("span", "testi-avatar", initial.toUpperCase());
+      av.setAttribute("aria-hidden", "true");
+      var who = el("span");
+      who.appendChild(el("span", "testi-name", t.name));
+      if (t.qualification) who.appendChild(el("span", "testi-meta", t.qualification));
       cap.appendChild(av); cap.appendChild(who); fig.appendChild(cap);
-      grid.appendChild(fig);
-    });
-    if (list.length % 3 === 0 || list.length > 4) grid.classList.add("three");
-    if (S.googleReviewsUrl && /^https:\/\//.test(S.googleReviewsUrl)) {
-      $("#testi-more-link").href = S.googleReviewsUrl; $("#testi-more").hidden = false;
+      return fig;
     }
-    section.hidden = false;
+    function fill(grid, list) {
+      list.forEach(function (t) { grid.appendChild(card(t)); });
+      if (list.length % 3 === 0 || list.length > 4) grid.classList.add("three");
+    }
+
+    // Home page: the featured ones, with a link to the rest
+    var section = $("#testimonials"), homeGrid = $("#testi-grid");
+    if (section && homeGrid) {
+      var featured = all.filter(function (t) { return t.featured; });
+      fill(homeGrid, featured.length ? featured : all.slice(0, 6));
+      var count = $("#testi-count"); if (count) count.textContent = all.length;
+      var g = $("#testi-google");
+      if (g && S.googleReviewsUrl && /^https:\/\//.test(S.googleReviewsUrl)) { g.href = S.googleReviewsUrl; g.hidden = false; }
+      section.hidden = false;
+    }
+
+    // Testimonials page: all of them
+    var wall = $("#testi-all");
+    if (wall) {
+      fill(wall, all);
+      var total = $("#testi-total"); if (total) total.textContent = all.length;
+    }
   }
 
   function init() {

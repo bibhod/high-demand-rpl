@@ -47,21 +47,7 @@ window.SITE_SETTINGS = {
   // (used for Google info). Example: "https://www.highdemandrpl.com.au"
   websiteUrl: "https://www.example.com.au",
 
-  // TESTIMONIALS: shown on the home page, after "Why Choose High Demand RPL".
-  // The section stays hidden while this list is empty.
-  // Only add REAL testimonials from real clients, with their written OK to use them.
-  // Don't promise results (e.g. "guaranteed"): the RTO's assessor decides the outcome.
-  // Copy the example between the [ ] brackets once per person, with a comma between them:
-  //   {
-  //     quote: "I'd been a chef for 12 years with no paperwork. They made it simple.",
-  //     name: "Raj",                                        // first name is enough
-  //     trade: "Chef",
-  //     qualification: "Certificate III in Commercial Cookery",
-  //     suburb: "Campbelltown",
-  //     rating: 5                                           // optional: 1 to 5 stars
-  //   },
-  testimonials: [
-  ],
+  // TESTIMONIALS live in testimonials-data.js (next to this file).
   // Optional: your Google reviews page, e.g. "https://g.page/r/xxxx/review". Leave "" to hide the link.
   googleReviewsUrl: "",
 
