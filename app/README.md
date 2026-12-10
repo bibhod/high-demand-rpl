@@ -37,7 +37,7 @@ The site is built mobile-first and was tested in the engines behind Safari (iPho
 | Industry pages | rpl-construction.html, rpl-automotive.html, rpl-community-services.html |
 | Guides | is-rpl-legit.html, rpl-evidence.html, nsw-trade-pathways-rpl.html, rpl-trade-licences-nsw.html |
 
-When you add a page, also add it to **sitemap.xml** and add a redirect for its .html address in **netlify.toml** (copy one of the others). Each page has a `<link rel="canonical">` with its clean address (no .html).
+When you add a page, also add it to **sitemap.xml**. Each page has a `<link rel="canonical">` with its clean address (no .html).
 
 ## Logo files (folder: assets/logo)
 
