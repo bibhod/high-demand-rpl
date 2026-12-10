@@ -41,7 +41,7 @@ window.SITE_SETTINGS = {
   showPostcode: true,
 
   // PAYMENT PLANS: shown on the Pricing page
-  paymentPlans: "[CONFIRM payment plan options]",
+  paymentPlans: "Ask us about a payment plan. If one suits your pathway, it's set out in your written quote.",
 
   // WEBSITE ADDRESS: put your real domain here once you have one
   // (used for Google info). Example: "https://www.highdemandrpl.com.au"

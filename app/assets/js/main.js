@@ -675,6 +675,7 @@
       return fig;
     }
     function fill(grid, list) {
+      grid.innerHTML = ""; // replaces the copy written into the page
       list.forEach(function (t) { grid.appendChild(card(t)); });
       if (list.length % 3 === 0 || list.length > 4) grid.classList.add("three");
     }

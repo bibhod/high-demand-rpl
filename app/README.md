@@ -33,6 +33,11 @@ The site is built mobile-first and was tested in the engines behind Safari (iPho
 | Terms of Service | terms.html |
 | Refund Policy | refund-policy.html |
 | Page not found | 404.html |
+| Qualification pages (RPL guides for 6 popular qualifications) | rpl-carpentry-cpc30326.html, rpl-building-construction-cpc40120.html, rpl-commercial-cookery-sit30821.html, rpl-individual-support-chc33021.html, rpl-light-vehicle-mechanic-aur30620.html, rpl-plumbing-cpc32420.html |
+| Industry pages | rpl-construction.html, rpl-automotive.html, rpl-community-services.html |
+| Guides | is-rpl-legit.html, rpl-evidence.html, nsw-trade-pathways-rpl.html, rpl-trade-licences-nsw.html |
+
+When you add a page, also add it to **sitemap.xml** and add a redirect for its .html address in **netlify.toml** (copy one of the others). Each page has a `<link rel="canonical">` with its clean address (no .html).
 
 ## Logo files (folder: assets/logo)
 
@@ -61,8 +66,9 @@ The home page photo (assets/img/hero-person) is cut from your poster and colour-
 
 ## Things still to supply
 
-- Payment plan options (in settings.js, `paymentPlans`)
-- Team photos (about.html)
+- Payment plan details, if you want them shown (settings.js, `paymentPlans`; it now gives general wording)
+- Team names, roles and photos: the "Meet the Team" section was removed from about.html until these are ready
+- Partner RTO names and RTO codes, to show on the About page
 - Your domain name (settings.js `websiteUrl`, plus robots.txt and sitemap.xml)
 
 ## Social media
